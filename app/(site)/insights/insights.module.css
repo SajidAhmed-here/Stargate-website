@@ -1,0 +1,168 @@
+.section {
+  padding-block: clamp(48px, 6vw, 88px) var(--section);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--slate);
+}
+
+/* Lead guide: photo left, words right. */
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.leadPhoto {
+  height: clamp(280px, 40vw, 460px);
+}
+.text {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.more {
+  font-weight: 600;
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 180ms var(--ease);
+}
+.lead:hover .more {
+  text-underline-offset: 3px;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+.card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.cardPhoto {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 6px;
+}
+.excerpt {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--slate);
+}
+.card :is(h2, h3) {
+  transition: color 180ms var(--ease);
+}
+.card:hover :is(h2, h3),
+.lead:hover h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---------- Article ---------- */
+
+.articleHead {
+  background: var(--mist);
+  padding-top: clamp(32px, 5vw, 64px);
+  background: linear-gradient(var(--mist) 70%, var(--white) 70%);
+}
+.articleHead :global(.wrap-narrow) {
+  display: grid;
+  gap: 18px;
+  animation: rise 800ms var(--ease) both;
+}
+.crumbs a {
+  font-size: 14px;
+  color: var(--slate);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.articlePhotoWrap {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.articlePhoto {
+  height: clamp(240px, 42vw, 520px);
+  animation: rise 1000ms var(--ease) 120ms both;
+}
+
+.prose {
+  padding-block: clamp(40px, 6vw, 72px) var(--section);
+  display: grid;
+  gap: 28px;
+}
+.prose section {
+  display: grid;
+  gap: 14px;
+}
+.prose p,
+.prose li {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--graphite);
+}
+.prose ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.prose li {
+  position: relative;
+  padding-left: 26px;
+}
+.prose li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--gold);
+}
+.source {
+  font-size: 15px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lead {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

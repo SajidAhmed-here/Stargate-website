@@ -1,0 +1,329 @@
+.section {
+  padding-bottom: var(--section);
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.blockTitle {
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+/* Services */
+.serviceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--black);
+}
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: 16px clamp(24px, 4vw, 56px);
+  padding-block: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.serviceText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.serviceDetail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--slate);
+}
+.serviceDetail li {
+  position: relative;
+  padding-left: 18px;
+}
+.serviceDetail li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 8px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+/* FAQ */
+.faq {
+  border-top: 1px solid var(--black);
+}
+.faqItem {
+  border-bottom: 1px solid var(--line);
+}
+.faqItem summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.25;
+  color: var(--black);
+}
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+.faqItem summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--slate);
+}
+.faqItem[open] summary::after {
+  content: "\2212";
+}
+.faqItem p {
+  margin: 0;
+  padding: 0 0 24px;
+  max-width: 60ch;
+  line-height: 1.7;
+}
+
+/* About */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: center;
+}
+.storyImage {
+  width: 100%;
+  aspect-ratio: 4 / 5.2;
+}
+
+.grid4 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+.ruled {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--black);
+}
+
+.values {
+  margin: 0;
+  border-top: 1px solid var(--black);
+}
+.values > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.values dt {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1;
+  color: var(--black);
+}
+.values dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (max-width: 960px) {
+  .service {
+    grid-template-columns: 1fr;
+  }
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+@media (max-width: 900px) {
+  .twoCol,
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .storyImage {
+    max-width: 420px;
+  }
+}
+@media (max-width: 560px) {
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+  .values > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* hover-pass */
+/* Services: the row under the pointer gets a quiet wash. */
+.service {
+  position: relative;
+  transition: background-color 220ms var(--ease);
+}
+.service::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 400ms var(--ease);
+}
+.service:hover {
+  background: linear-gradient(90deg, var(--mist), rgba(244, 244, 242, 0));
+}
+.service:hover::before {
+  width: 120px;
+}
+
+/* ---------- Night Gate pass ---------- */
+
+/* Headers are black now, so content needs room above it too. */
+.section {
+  padding-block: var(--section);
+}
+
+/* Services: poster titles, a gold rule that draws on hover. */
+.serviceList {
+  border-top-width: 1.5px;
+}
+.service :global(.h3) {
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 500ms var(--ease-out);
+}
+.service:hover :global(.h3) {
+  transform: translateX(8px);
+}
+.service:hover {
+  background: none;
+}
+.service::before {
+  height: 1.5px;
+}
+.service:hover::before {
+  width: 100%;
+}
+.service::before {
+  transition: width 700ms var(--ease-out);
+}
+
+/* FAQ: questions in the serif; the marker turns on open. */
+.faq {
+  border-top-width: 1.5px;
+}
+.faqItem summary {
+  align-items: center;
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.15;
+  transition: color 200ms var(--ease);
+}
+.faqItem summary:hover {
+  color: var(--gold-text);
+}
+.faqItem summary::after {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--black);
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    transform 300ms var(--ease);
+}
+.faqItem[open] summary::after {
+  background: var(--black);
+  color: var(--gold);
+  transform: rotate(180deg);
+}
+
+/* About */
+.storyImage {
+  position: relative;
+  overflow: visible;
+}
+.storyImage::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 40%;
+  height: 40%;
+  border-left: 1.5px solid var(--gold-deep);
+  border-top: 1.5px solid var(--gold-deep);
+  pointer-events: none;
+}
+.storyImage img {
+  border-radius: var(--radius);
+}
+
+.ruled {
+  border-top-width: 1.5px;
+  transition: border-color 300ms var(--ease);
+}
+.ruled:hover {
+  border-color: var(--gold-deep);
+}
+.ruled :is(h3, :global(.h3)) {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.values {
+  border-top-width: 1.5px;
+}
+.values dt {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: clamp(30px, 2.8vw, 44px);
+  transition: color 300ms var(--ease);
+}
+.values > div:hover dt {
+  color: var(--gold-text);
+}

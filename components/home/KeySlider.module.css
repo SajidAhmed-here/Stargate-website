@@ -1,0 +1,326 @@
+.section {
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  gap: clamp(18px, 3vh, 32px);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+
+/* Slides share one grid cell, so the stage keeps the tallest slide's height. */
+.stage {
+  display: grid;
+}
+.slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  pointer-events: none;
+}
+.slide.active {
+  z-index: 2;
+  pointer-events: auto;
+}
+.slide.leaving {
+  z-index: 1;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: clamp(12px, 2vh, 20px);
+}
+/* Waiting lines sit a little low; leaving lines drift up as they fade, then
+   the arriving lines rise into place one after another. */
+.copy > * {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease);
+}
+.leaving .copy > * {
+  transform: translate3d(0, -10px, 0);
+}
+.active .copy > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms var(--ease-out) 260ms,
+    transform 900ms var(--ease-out) 260ms;
+}
+.active .copy > :nth-child(2) {
+  transition-delay: 330ms;
+}
+.active .copy > :nth-child(3) {
+  transition-delay: 400ms;
+}
+.active .copy > :nth-child(4) {
+  transition-delay: 470ms;
+}
+
+.count {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0;
+  line-height: 0.8;
+}
+.big {
+  font-family: var(--sans);
+  font-size: clamp(72px, min(9vw, 15vh), 150px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  /* Fill with the background and paint the stroke beneath it: hides the
+     variable font's overlapping contours inside each letter. */
+  color: var(--white);
+  -webkit-text-stroke: 3px var(--black);
+  paint-order: stroke fill;
+}
+.of {
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--slate);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, min(4.2vw, 7vh), 64px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.text {
+  margin: 0;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+.media {
+  --glide: 1200ms cubic-bezier(0.77, 0, 0.18, 1);
+  position: relative;
+  height: clamp(280px, calc(100svh - var(--nav-h) - 300px), 600px);
+  border-radius: var(--radius);
+  opacity: 0;
+}
+/* The frame itself stays see-through so the leaving picture shows behind
+   the curtain; the dark placeholder travels with the curtain instead. */
+.media:global(.photo) {
+  background: none;
+}
+.active .media,
+.leaving .media {
+  opacity: 1;
+}
+.curtain,
+.pan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.pan {
+  background: #1a1a1a;
+}
+.pan img {
+  object-fit: cover;
+}
+
+/* The arriving picture slides over the one leaving, from the side you are
+   heading towards, and its photo eases from a slight zoom. */
+.active .curtain {
+  animation: curtain-next var(--glide) both;
+}
+.active .pan {
+  animation: pan-next var(--glide) both;
+}
+.active .pan img {
+  animation: settle 2200ms var(--ease-out) both;
+}
+[data-dir="prev"] .active .curtain {
+  animation-name: curtain-prev;
+}
+[data-dir="prev"] .active .pan {
+  animation-name: pan-prev;
+}
+/* The leaving picture drifts a touch the other way, for depth. */
+.leaving .pan {
+  animation: drift-next var(--glide) both;
+}
+[data-dir="prev"] .leaving .pan {
+  animation-name: drift-prev;
+}
+@keyframes curtain-next {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes pan-next {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes curtain-prev {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes pan-prev {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+}
+@keyframes drift-next {
+  to {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+@keyframes drift-prev {
+  to {
+    transform: translate3d(12%, 0, 0);
+  }
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 52px;
+  padding: 14px 0 6px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--slate);
+  cursor: pointer;
+  transition: color 160ms var(--ease);
+}
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--black);
+}
+.tabNum {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  color: #b3b3ad;
+  transition: color 200ms var(--ease);
+}
+.tab:hover .tabNum,
+.tab[aria-selected="true"] .tabNum {
+  color: var(--gold-text);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fillRun,
+.fillFull {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  transform-origin: left center;
+}
+.fillRun {
+  animation: fill 7000ms linear forwards;
+  will-change: transform;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy > * {
+    transition: none !important;
+  }
+  .curtain,
+  .pan,
+  .pan img {
+    animation: none !important;
+  }
+  .media {
+    transition: opacity 200ms linear;
+  }
+}
+
+@media (max-width: 900px) {
+  .slide {
+    grid-template-columns: 1fr;
+  }
+  .media {
+    order: -1;
+    height: min(40svh, 340px);
+  }
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .text {
+    font-size: 15px;
+  }
+  .tab {
+    min-height: 44px;
+    padding-top: 10px;
+  }
+}

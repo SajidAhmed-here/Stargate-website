@@ -1,0 +1,108 @@
+.section {
+  padding-bottom: var(--section);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+
+.formCol {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.aside {
+  display: grid;
+  gap: 40px;
+  position: sticky;
+  top: 108px;
+}
+
+.block {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--black);
+}
+
+.next {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 14px;
+}
+.next li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.next li::before {
+  content: counter(step);
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--black);
+}
+
+.contactLine {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--black);
+  overflow-wrap: anywhere;
+}
+.contactLine a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-deep);
+  text-underline-offset: 5px;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    position: static;
+  }
+}
+
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.plain li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.plain li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 1px;
+  background: var(--gold-deep);
+}

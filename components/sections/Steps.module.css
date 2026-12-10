@@ -1,0 +1,113 @@
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  counter-reset: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: 18px;
+  border-top: 1.5px solid currentColor;
+}
+/* The rule fills with the step on hover. */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1.5px;
+  height: 1.5px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--ease-out);
+}
+.step:hover::before {
+  transform: scaleX(1);
+}
+
+/* A giant outlined numeral that fills on hover. */
+.num {
+  display: block;
+  font-family: var(--sans);
+  font-size: clamp(88px, min(10vw, 16vh), 180px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  /* Fill with the background and paint the stroke beneath it: hides the
+     variable font's overlapping contours inside each letter. */
+  color: var(--step-bg, var(--white));
+  -webkit-text-stroke: 3px var(--step-ink, var(--black));
+  paint-order: stroke fill;
+  transition:
+    color 400ms var(--ease),
+    transform 600ms var(--ease-out);
+  transform-origin: left bottom;
+}
+.step:hover .num {
+  color: var(--step-ink, var(--black));
+  transform: translateY(-4px);
+}
+
+.copy {
+  display: grid;
+  gap: 8px;
+  margin-top: clamp(12px, 2vh, 22px);
+}
+
+.word {
+  color: inherit !important;
+  opacity: 0.75;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.3vw, 36px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.time {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (min-width: 801px) and (max-height: 800px) {
+  .num {
+    font-size: clamp(64px, 11vh, 180px);
+  }
+  .copy {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .text {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}

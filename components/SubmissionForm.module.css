@@ -1,0 +1,45 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+  /* Inputs in the same row line up even when one field has a hint. */
+  align-items: end;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 13px;
+  color: var(--brick);
+}
+
+.formError {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--brick);
+  background: #f6ebe5;
+  font-size: 14px;
+  color: var(--black);
+}
+
+.success {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 40px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+}
+.success:focus {
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

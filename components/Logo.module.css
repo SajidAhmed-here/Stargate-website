@@ -1,0 +1,62 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #000;
+  line-height: 1;
+}
+
+.light {
+  color: #fff;
+}
+
+.mark {
+  flex-shrink: 0;
+  display: block;
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.name {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 21px;
+  letter-spacing: 0.36em;
+  margin-right: -0.36em;
+}
+
+.desc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 7.2px;
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+}
+
+.rule {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: currentColor;
+}
+
+.lg {
+  gap: 18px;
+}
+.lg .name {
+  font-size: 30px;
+}
+.lg .desc {
+  font-size: 10px;
+  gap: 8px;
+}
+.lg .rule {
+  width: 18px;
+}

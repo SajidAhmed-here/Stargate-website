@@ -1,0 +1,90 @@
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color 180ms var(--ease);
+}
+.card:hover {
+  border-color: #bdbdb8;
+}
+
+.media {
+  aspect-ratio: 3 / 2;
+  border-radius: 0;
+}
+.media img {
+  transition: transform 600ms var(--ease);
+}
+.card:hover .media img {
+  transform: scale(1.03);
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+}
+.duration {
+  font-size: 13px;
+  color: var(--slate);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--black);
+  text-wrap: balance;
+}
+
+.places {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--slate);
+}
+.places svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* hover-pass */
+/* Lift on hover so the whole card reads as one target. */
+.card {
+  transition:
+    border-color 180ms var(--ease),
+    transform 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+  animation: cardIn 520ms var(--ease) backwards;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.45);
+}
+.card:hover .media img {
+  transform: scale(1.06);
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

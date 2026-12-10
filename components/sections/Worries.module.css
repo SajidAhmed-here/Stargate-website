@@ -1,0 +1,138 @@
+.section {
+  background: var(--mist);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 100px);
+  align-items: center;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: clamp(16px, 2.6vh, 26px);
+}
+
+/* Repeat, then resolve. */
+.title {
+  display: grid;
+  margin: 0;
+  line-height: 0.86;
+}
+.ghost,
+.solid {
+  font-family: var(--sans);
+  font-size: clamp(48px, min(6.2vw, 10.5vh), 108px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.ghost {
+  /* Fill with the background and paint the stroke beneath it: hides the
+     variable font's overlapping contours inside each letter. */
+  color: var(--mist);
+  -webkit-text-stroke: 2.4px var(--black);
+  paint-order: stroke fill;
+}
+.ghost:nth-child(1) {
+  opacity: 0.18;
+}
+.ghost:nth-child(2) {
+  opacity: 0.45;
+}
+.solid {
+  color: var(--black);
+}
+.resolve {
+  margin-top: 0.08em;
+  font-family: var(--serif);
+  font-size: clamp(56px, min(7vw, 12vh), 124px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--gold-text);
+}
+
+/* The echo slides apart as the heading arrives. */
+:global(.js) .title .ghost,
+:global(.js) .title .solid {
+  transition: transform 1100ms var(--ease-out);
+}
+:global(.js) .title:not(:global(.is-in)) .ghost:nth-child(1) {
+  transform: translateY(200%);
+}
+:global(.js) .title:not(:global(.is-in)) .ghost:nth-child(2) {
+  transform: translateY(100%);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--black);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: clamp(16px, 2.6vh, 28px) 0;
+  border-bottom: 1px solid #cfcfca;
+  isolation: isolate;
+}
+/* A white wash rises behind the row under the pointer. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -16px;
+  z-index: -1;
+  background: var(--white);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 400ms var(--ease-out);
+}
+.row:hover::before {
+  transform: scaleY(1);
+}
+
+.q {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--black);
+  transition: transform 400ms var(--ease-out);
+}
+.row:hover .q {
+  transform: translateX(8px);
+}
+
+.a {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 800px) {
+  .a {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
