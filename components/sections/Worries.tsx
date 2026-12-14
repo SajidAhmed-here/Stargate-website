@@ -4,37 +4,36 @@ import { CTA_HREF } from "@/lib/theme";
 import styles from "./Worries.module.css";
 
 /*
- * Common worries, each answered plainly. The heading repeats the doubt in
- * outline, then resolves it: "Doubts? Answered."
+ * Brand book p.18: the doubts people arrive with, struck through in brick
+ * as each row comes into view, with the plain fact beside it. We never
+ * argue; we give the fact and one next step.
  */
 export default function Worries() {
   return (
-    <section className={`surface-cobalt on-dark screen ${styles.section}`} aria-labelledby="worries-title">
-      <div className={`wrap ${styles.inner}`}>
-        <div className={styles.intro}>
-          <h2 id="worries-title" className={styles.title} data-reveal>
-            <span className={styles.ghost} aria-hidden>
-              Doubts?
-            </span>
-            <span className={styles.ghost} aria-hidden>
-              Doubts?
-            </span>
-            <span className={styles.solid}>Doubts?</span>
-            <em className={styles.resolve}>Answered.</em>
-          </h2>
-          <p className="lede">
-            Most people we speak to have at least one of these. If yours isn&rsquo;t here, ask us.
-          </p>
-          <Link href={CTA_HREF} className="btn btn-gold">
-            Talk it through
+    <section className={`surface-paper screen ${styles.section}`} aria-labelledby="worries-title">
+      <div className="wrap">
+        <div className="section-head">
+          <div>
+            <p className="kicker">Doubts we hear, and how we answer</p>
+            <h2 id="worries-title" className="h2">
+              Four doubts, <em>answered honestly.</em>
+            </h2>
+          </div>
+          <Link href={CTA_HREF} className="text-link">
+            Ask us yours
           </Link>
         </div>
 
-        <ul className={styles.list} data-reveal-group>
+        <ul className={styles.list}>
           {WORRIES.map((w) => (
-            <li key={w.q} className={styles.row}>
-              <h3 className={styles.q}>{w.q}</h3>
-              <p className={styles.a}>{w.a}</p>
+            <li key={w.q} className={styles.row} data-reveal>
+              <h3 className={styles.q}>
+                <span className="strike">{w.q}</span>
+              </h3>
+              <p className={styles.a}>
+                <span className="visually-hidden">Our answer: </span>
+                {w.a}
+              </p>
             </li>
           ))}
         </ul>

@@ -31,7 +31,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB" className={`${cormorant.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <body>
         {/* Marks JS as available before first paint, so scroll reveals never hide content without it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Before first paint: mark JS as available, so scroll reveals never hide content without it,
+            and decide whether the homepage's logo opening plays (once a visit, never for reduced motion). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.classList.add('js');try{d.dataset.intro=sessionStorage.getItem('stargate-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches?'skip':'play'}catch(e){d.dataset.intro='skip'}})()",
+          }}
+        />
         {children}
       </body>
     </html>

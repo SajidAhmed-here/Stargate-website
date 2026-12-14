@@ -9,16 +9,12 @@ export default function Footer() {
   return (
     <footer className={`surface-black on-dark ${styles.footer}`}>
       <div className="wrap">
-        <div className={styles.top}>
-          <p className={styles.line}>
-            Your future, <em>opened.</em>
-          </p>
-          <Link href="/" aria-label="Stargate Education Consultants, home" className={styles.logo}>
-            <Logo tone="light" size="lg" />
-          </Link>
-        </div>
-
         <div className={styles.grid}>
+          <div className={styles.brand}>
+            <Link href="/" aria-label="Stargate Education Consultants, home" className={styles.logo}>
+              <Logo tone="light" layout="stacked" size="md" />
+            </Link>
+          </div>
           <div>
             <h2 className={styles.head}>Courses</h2>
             <ul className={styles.list}>
@@ -59,7 +55,7 @@ export default function Footer() {
           <div>
             <h2 className={styles.head}>Talk to us</h2>
             <ul className={styles.list}>
-              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email.split("@")[0]}@<wbr />{CONTACT.email.split("@")[1]}</a></li>
+              <li><a href={`mailto:${CONTACT.email}`} className={styles.email}>{CONTACT.email.split("@")[0]}@<wbr />{CONTACT.email.split("@")[1]}</a></li>
               <li><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
               <li className={styles.muted}>{CONTACT.hours}</li>
             </ul>
@@ -77,12 +73,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* The wordmark across the full width, in outline. */}
-      <svg className={styles.wordmark} viewBox="0 0 1000 132" aria-hidden focusable="false">
-        <text x="2" y="118" textLength="996" lengthAdjust="spacingAndGlyphs">
-          STARGATE
-        </text>
-      </svg>
     </footer>
   );
 }

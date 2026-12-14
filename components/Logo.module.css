@@ -7,7 +7,7 @@
 }
 
 .light {
-  color: #fff;
+  color: var(--paper, #fff);
 }
 
 .mark {
@@ -47,6 +47,17 @@
   background: currentColor;
 }
 
+.sm .name {
+  font-size: 16px;
+}
+.sm .desc {
+  font-size: 5.6px;
+  gap: 5px;
+}
+.sm .rule {
+  width: 9px;
+}
+
 .lg {
   gap: 18px;
 }
@@ -59,4 +70,22 @@
 }
 .lg .rule {
   width: 18px;
+}
+
+/* Stacked: mark over wordmark, everything on one centre line. */
+.stacked {
+  flex-direction: column;
+  gap: 5px;
+}
+.stacked .words {
+  gap: 5px;
+}
+.stacked.md .name {
+  font-size: 18px;
+}
+.stacked.md .desc {
+  font-size: 6.3px;
+}
+.stacked.lg {
+  gap: 10px;
 }

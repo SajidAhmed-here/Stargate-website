@@ -7,7 +7,7 @@ import styles from "../content.module.css";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "Three steps: choose, apply, enrol. One adviser walks each one with you.",
+  description: "Four steps: consult, match, apply, enrol. One adviser walks each one with you.",
 };
 
 const FAQ = [
@@ -49,12 +49,25 @@ export default function HowItWorksPage() {
             duration="0:29"
           />
         }
-        title="Choose. Apply. Enrol."
-        lede="Three steps, one adviser, and every next step written down so you always know where you are."
+        title={
+          <>
+            One adviser, <em>start to finish.</em>
+          </>
+        }
+        lede="Consult, match, apply, enrol, with every next step written down so you always know where you are."
       />
 
-      <section className={styles.section} aria-label="The three steps">
+      <section className={styles.section} aria-labelledby="process-title">
         <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="kicker">The process</p>
+              <h2 id="process-title" className="h2">
+                What happens, <em>and when.</em>
+              </h2>
+            </div>
+            <p className="note">Times are typical, not promised. You can pause between steps whenever you need to.</p>
+          </div>
           <Steps detailed />
         </div>
       </section>
@@ -75,7 +88,13 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <CtaBand title="Start with step one." />
+      <CtaBand
+        title={
+          <>
+            Start with <em>step one.</em>
+          </>
+        }
+      />
     </>
   );
 }

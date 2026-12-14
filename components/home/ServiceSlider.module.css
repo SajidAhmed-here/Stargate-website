@@ -1,0 +1,312 @@
+.section {
+  /* The stage takes the height left under the heading and the tabs. */
+  --stage: clamp(300px, calc(100svh - var(--nav-h) - 390px), 600px);
+}
+
+/* Beats the generic `.section-head > div` stack. */
+:global(.section-head) > .controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* All slides share one grid cell, so the stage is as tall as the tallest. */
+.stage {
+  display: grid;
+}
+.slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  visibility: hidden;
+}
+.active {
+  visibility: visible;
+  z-index: 2;
+}
+.leaving {
+  visibility: visible;
+  z-index: 1;
+}
+/* The leaving words step aside at once; its picture stays until covered. */
+.leaving .copy {
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+}
+
+/* ---------- Picture ---------- */
+
+.media {
+  position: relative;
+  height: var(--stage);
+  margin-left: 26px;
+}
+/* The drawn window sits behind the photo, offset down and to the left. */
+.behind {
+  position: absolute;
+  inset: 26px 26px -0px -26px;
+  border-radius: 0 clamp(110px, 12vw, 200px) 0 0;
+}
+.photo {
+  position: absolute;
+  inset: 0 0 26px 0;
+  overflow: hidden;
+  border-radius: 0 clamp(110px, 12vw, 200px) 0 0;
+  background: var(--paper-deep);
+}
+/* Faces sit in the upper part of these photos; keep them in frame. */
+.photo img {
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+/* The arriving photo wipes in over the last one, in the direction of travel. */
+.active .photo {
+  animation: wipe-next 1000ms var(--ease-out) both;
+}
+.stage[data-dir="prev"] .active .photo {
+  animation-name: wipe-prev;
+}
+.active .photo img {
+  animation: settle 1600ms var(--ease-out) both;
+}
+.active .behind {
+  animation: slip 1000ms var(--ease-out) 120ms both;
+}
+@keyframes wipe-next {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes wipe-prev {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes slip {
+  from {
+    transform: translate(26px, -26px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Words ---------- */
+
+.copy {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 14px;
+}
+.active .copy > * {
+  animation: rise 800ms var(--ease-out) both;
+}
+.active .copy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.active .copy > :nth-child(3) {
+  animation-delay: 160ms;
+}
+.active .copy > :nth-child(4) {
+  animation-delay: 240ms;
+}
+.active .copy > :nth-child(5) {
+  animation-delay: 320ms;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.num {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(64px, 9vh, 104px);
+  font-weight: 600;
+  line-height: 0.85;
+  color: var(--gold-deep);
+}
+.num span {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--slate);
+}
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--black);
+  text-wrap: balance;
+}
+.text {
+  margin: 0;
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+.detail {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--graphite);
+}
+.detail li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.detail li::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 clamp(10px, 1.4vw, 20px);
+  margin-top: clamp(18px, 3vh, 32px);
+}
+.tab {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+  min-height: 48px;
+  padding: 12px 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--slate);
+  cursor: pointer;
+  transition: color 200ms var(--ease);
+}
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--black);
+}
+.bar {
+  grid-column: 1 / -1;
+  position: relative;
+  display: block;
+  height: 2px;
+  margin-bottom: 10px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fillRun,
+.fillFull {
+  position: absolute;
+  inset: 0;
+  background: var(--gold-deep);
+  transform-origin: left center;
+}
+.fillRun {
+  animation: timer 7s linear both;
+}
+@keyframes timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tabNum {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .slide {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 28px;
+  }
+  .media {
+    height: min(56svh, 380px);
+  }
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .media {
+    height: 280px;
+    margin-left: 18px;
+  }
+  .behind {
+    inset: 18px 18px 0 -18px;
+  }
+  .photo {
+    inset: 0 0 18px 0;
+  }
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .section {
+    --stage: calc(100svh - var(--nav-h) - 290px);
+  }
+  .num {
+    font-size: clamp(48px, 8vh, 72px);
+  }
+  .title {
+    font-size: clamp(26px, 5vh, 36px);
+  }
+  .detail {
+    display: none;
+  }
+  .tab {
+    min-height: 44px;
+    padding-top: 8px;
+  }
+  .tabs {
+    margin-top: 14px;
+  }
+  .text {
+    font-size: 15px;
+  }
+  .detail {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .copy {
+    gap: 10px;
+  }
+}

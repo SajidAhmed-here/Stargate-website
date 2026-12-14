@@ -1,0 +1,55 @@
+.steps {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.top {
+  fill: #0e0e0e;
+  stroke: #2c2c2c;
+  stroke-width: 1.2;
+}
+.left {
+  fill: #171717;
+  stroke: #2c2c2c;
+  stroke-width: 1.2;
+}
+.right {
+  fill: #090909;
+  stroke: #2c2c2c;
+  stroke-width: 1.2;
+}
+
+.word,
+.gold {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: var(--paper);
+}
+.gold {
+  fill: var(--gold);
+}
+
+/* Each slab climbs into place in turn, then lifts a little under the
+   pointer. The whole drawing is marked data-reveal, so it stays still
+   itself; only the slabs move. */
+:global(.js) .steps[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.slab {
+  transition:
+    transform 900ms var(--ease-out),
+    opacity 900ms var(--ease-out);
+}
+:global(.js) .steps:not(:global(.is-in)) .slab {
+  opacity: 0;
+  transform: translateY(60px);
+}
+.slab:hover {
+  transform: translateY(-8px);
+  transition-delay: 0ms !important;
+}

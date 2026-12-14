@@ -1,138 +1,120 @@
 import Image from "next/image";
 import Link from "next/link";
-import GateHero from "@/components/home/GateHero";
-import KeySlider from "@/components/home/KeySlider";
+import AspireHero from "@/components/home/AspireHero";
+import GateIntro from "@/components/home/GateIntro";
+import IsoSteps from "@/components/home/IsoSteps";
 import RouteCards from "@/components/home/RouteCards";
+import ServiceSlider from "@/components/home/ServiceSlider";
+import SubjectGrid from "@/components/home/SubjectGrid";
+import SectionRail from "@/components/home/SectionRail";
 import CampusMap from "@/components/home/CampusMap";
-import Ribbons from "@/components/home/Ribbons";
 import Steps from "@/components/sections/Steps";
 import Worries from "@/components/sections/Worries";
 import CtaBand from "@/components/CtaBand";
-import { AREAS, AREA_ORDER, COURSES, coursesInArea } from "@/lib/courses";
 import { TESTIMONIALS } from "@/lib/site";
-import { CTA_HREF, CTA_LABEL } from "@/lib/theme";
 import styles from "./home.module.css";
 
-/* Subject tiles each fill with their own poster colour on hover. Gold
-   takes dark words; the others take white. */
-const SUBJECT_TONES = [
-  "var(--cobalt)",
-  "var(--vermilion)",
-  "var(--clay)",
-  "var(--black)",
-  "var(--gold)",
-  "#6b4fa8",
-  "var(--vermilion)",
-  "var(--cobalt)",
-  "var(--clay)",
-];
+/*
+ * How the page reads (brand book p.32): open on ivory with the ASPIRE
+ * windows, fall into black, let every section lead with a line of wordplay,
+ * show the four steps as drawn tiles, and close on "Your move." beside the
+ * APPLY windows. Each idea is said once, and each section is one screen.
+ */
 
-const accent = (c: string) => ({ "--accent": c }) as React.CSSProperties;
+/* The page index on the right: one mark per screen, named for its heading. */
+const RAIL = [
+  { id: "hero-title", label: "Welcome" },
+  { id: "steps-title", label: "Four steps" },
+  { id: "routes-title", label: "Your route" },
+  { id: "statement-title", label: "Personal statements" },
+  { id: "services-title", label: "How we help" },
+  { id: "subjects-title", label: "Subjects" },
+  { id: "campus-title", label: "Cities" },
+  { id: "worries-title", label: "Doubts" },
+  { id: "voices-title", label: "Stories" },
+  { id: "cta-title", label: "Your move" },
+];
 
 export default function HomePage() {
   const [featured, ...others] = TESTIMONIALS;
 
   return (
     <>
-      <GateHero />
+      <GateIntro />
+      <AspireHero />
 
-      <KeySlider />
-
-      <RouteCards />
-
-      <section
-        className={`surface-gold screen ${styles.goldSteps}`}
-        style={accent("var(--cobalt)")}
-        aria-labelledby="steps-title"
-      >
+      <section className={`surface-black on-dark fall screen ${styles.board}`} aria-labelledby="steps-title">
         <div className="wrap">
           <div className="section-head">
             <div>
+              <p className="kicker">Your journey</p>
               <h2 id="steps-title" className="h2">
-                Three steps, <em>one adviser.</em>
+                Four steps. <em>One future.</em>
               </h2>
-              <p className={`lede ${styles.onGold}`}>
-                You always know what happens next, and who to call. Universities make the admissions decisions; we
-                make sure your application is ready for them.
-              </p>
             </div>
             <Link href="/how-it-works" className="text-link">
               How it works
             </Link>
           </div>
-          <Steps detailed />
-          <div className={styles.stepsCta}>
-            <Link href={CTA_HREF} className="btn btn-black">
-              {CTA_LABEL}
+          <Steps tone="dark" />
+        </div>
+      </section>
+
+
+
+      <RouteCards />
+
+      <section className="surface-black on-dark screen" aria-labelledby="statement-title">
+        <div className={`wrap ${styles.statement}`}>
+          <div className={styles.statementWords} data-reveal>
+            <p className="kicker">Personal statements</p>
+            <h2 id="statement-title" className={`h2 ${styles.statementTitle}`}>
+              <span className={styles.ask}>Lost for words?</span>
+              We&rsquo;ll find <em>the right ones.</em>
+            </h2>
+            <p className={styles.statementText}>
+              Your story, in your voice. We help you shape your personal statement and your application so they show
+              who you are, and we never write them for you.
+            </p>
+            <Link href="/services" className="text-link">
+              How we help
             </Link>
+          </div>
+          <div className={styles.statementArt}>
+            <IsoSteps words={["Show", "up.", "Stand", "out."]} label="Show up. Stand out." />
           </div>
         </div>
       </section>
 
-      <section className="screen" style={accent("var(--vermilion)")} aria-labelledby="subjects-title">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <h2 id="subjects-title" className="h2">
-                Explore by <em>subject.</em>
-              </h2>
-              <p className="lede">Nine subject areas, from business and health to law, computing and design.</p>
-            </div>
-            <Link href="/courses" className="text-link">
-              All {COURSES.length} courses
-            </Link>
-          </div>
+      <ServiceSlider />
 
-          <ul className={styles.index} data-reveal-group>
-            {AREA_ORDER.map((a, i) => {
-              const n = coursesInArea(a).length;
-              const tone = SUBJECT_TONES[i % SUBJECT_TONES.length];
-              return (
-                <li key={a}>
-                  <Link
-                    href={`/courses?area=${a}`}
-                    className={styles.subject}
-                    data-light={tone === "var(--gold)" || undefined}
-                    style={{ "--tone": tone } as React.CSSProperties}
-                  >
-                    <span className={styles.subjectName}>{AREAS[a].name}</span>
-                    <span className={styles.subjectMeta}>
-                      <span className={styles.subjectCount}>
-                        {n} {n === 1 ? "course" : "courses"}
-                      </span>
-                      <svg className={styles.subjectGo} width="18" height="18" viewBox="0 0 16 16" aria-hidden>
-                        <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                      </svg>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      <SubjectGrid />
 
-      <Ribbons />
-
-      <Worries />
 
       <CampusMap />
 
-      <section className="screen" aria-labelledby="voices-title">
+      <Worries />
+
+      <section className="surface-mist screen" aria-labelledby="voices-title">
         <div className={`wrap ${styles.voices}`}>
+          <div className={`mount ${styles.voicesMount}`} data-reveal>
+            <div className={`photo ${styles.voicesPhoto}`}>
+              <Image
+                src="/images/photos/voices.jpg"
+                alt="A group of friends laughing together outdoors"
+                fill
+                sizes="(max-width: 900px) 100vw, 36vw"
+              />
+            </div>
+          </div>
           <div className={styles.voicesCopy}>
-            <h2 id="voices-title" className="kicker">
+            <p className="kicker">Stories</p>
+            <h2 id="voices-title" className="visually-hidden">
               In their words
             </h2>
             <figure className={styles.featured} data-reveal>
-              <svg className={styles.quoteMark} viewBox="0 0 28 22" aria-hidden>
-                <path
-                  d="M0 22V13C0 5.6 4 1.3 11 0l1.2 3C8 4.3 6 7 5.8 10H11v12H0Zm16 0V13c0-7.4 4-11.7 11-13l1 3c-4.2 1.3-6.2 4-6.4 7H27v12H16Z"
-                  fill="currentColor"
-                />
-              </svg>
               <blockquote>
-                <p>{featured.quote}</p>
+                <p>&ldquo;{featured.quote}&rdquo;</p>
               </blockquote>
               <figcaption>
                 <strong>{featured.name}</strong>
@@ -153,18 +135,12 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <div className={`photo ${styles.voicesPhoto}`} data-reveal>
-            <Image
-              src="/images/photos/voices.jpg"
-              alt="A group of friends laughing together outdoors"
-              fill
-              sizes="(max-width: 900px) 100vw, 40vw"
-            />
-          </div>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand screen />
+
+      <SectionRail items={RAIL} />
     </>
   );
 }

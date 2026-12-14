@@ -1,61 +1,60 @@
 @import "tailwindcss";
 
 /*
- * Stargate: "Night Gate" theme.
- * The gate drawn in white on black, clean and unadorned. Editorial poster type: huge
- * Cormorant headlines, Montserrat for the interface, outlined capitals for
- * words that repeat. Sections alternate black, white and gold; gold is the
- * starlight, kept for the star, the next action and one band per page.
- * Poster colours (cobalt, vermilion, clay) give single blocks their own
- * colour: a section, a card, a tile, a band of type.
+ * Stargate: "The Prospectus" theme, from the Brand Book (edition I).
+ * Collegiate Ivory paper, Gate Black boards, one touch of gold. Cormorant
+ * for what we believe, Montserrat for what we do. Colour lives in the
+ * "windows": arches and bars filled with fine line drawings, one highlight
+ * tone each (light on black, deep on ivory). Gold always leads.
  */
 
 @theme {
   /* Token names kept so the admin area re-skins cleanly. */
   --color-ink: #000000;
   --color-gold: #eac46e;
-  --color-gold-deep: #d4ad52;
-  --color-muted: #5f5f5f;
-  --color-silver: #a3a3a3;
-  --color-cream: #f2f2f0;
-  --color-border: #e3e3e0;
-  --color-admin-bg: #f2f2f0;
-  --color-danger: #b3401f;
+  --color-gold-deep: #c9a24d;
+  --color-muted: #6b6b6b;
+  --color-silver: #a8a39a;
+  --color-cream: #f7f4ee;
+  --color-border: #e2dccf;
+  --color-admin-bg: #f7f4ee;
+  --color-danger: #a9573b;
 }
 
 :root {
   --black: #000000;
-  --night: #121212; /* raised surfaces on black */
+  --night: #111111; /* panels on black */
   --graphite: #2b2b2b;
-  --slate: #5f5f5f;
-  --mist: #f2f2f0;
+  --ink: #1c1c1c; /* body text on ivory */
+  --slate: #6b6b6b;
+  --paper: #f7f4ee; /* Collegiate Ivory */
+  --paper-deep: #ece6da; /* a page laid on the paper */
+  --mist: #ece6da; /* legacy name */
   --white: #ffffff;
+  --ivory: #f7f4ee;
   --gold: #eac46e;
-  --gold-deep: #d4ad52;
-  --gold-text: #7a5c14; /* gold for small text on white: 6.1:1 */
-  --line: #e3e3e0;
-  --line-dark: rgba(255, 255, 255, 0.16);
-  --brick: #b3401f;
-  --ivory: #ffffff; /* legacy name used by older pages */
+  --gold-deep: #c9a24d; /* rules, hovers */
+  --gold-text: #7f5f18; /* gold for small text on ivory: 5.6:1 */
+  --line: #ddd6c8;
+  --line-dark: rgba(247, 244, 238, 0.16);
+  --brick: #a9573b;
 
-  /* Poster colours. Gold stays the lead; these give each block its own
-     colour, as on a run of printed posters. Each passes 4.5:1 with white. */
-  --cobalt: #2b3fb4;
-  --cobalt-deep: #1d2c86;
-  --vermilion: #d93d1f;
-  --clay: #8a3b22;
-  --sky: #8fa2ff; /* cobalt lifted for use on black */
-  --vermilion-light: #ff6b4a; /* vermilion lifted for use on black */
+  /* Highlight tones (page 13): light on black, deep on ivory. */
+  --terracotta: #c8694a;
+  --sage: #8fae96;
+  --deep-sage: #4f6b57;
+  --dusk: #7e97a8;
+  --deep-dusk: #3e5a6b;
 
   --serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --sans: var(--font-montserrat), Arial, Helvetica, sans-serif;
 
-  --nav-h: 76px;
+  --nav-h: 84px;
   --gutter: clamp(20px, 4vw, 56px);
   --measure: 64ch;
   --section: clamp(80px, 10vw, 140px);
-  --radius: 4px;
-  --radius-sm: 4px;
+  --radius: 2px;
+  --radius-sm: 2px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -81,8 +80,8 @@ body {
 }
 
 body {
-  background: var(--white);
-  color: var(--graphite);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.65;
@@ -189,32 +188,40 @@ button {
   }
 }
 
-.surface-white {
-  background: var(--white);
+/* The homepage on a desktop screen reads one section at a time: each is one
+   screen tall, and scrolling settles on the next one. */
+@media (min-width: 901px) and (min-height: 621px) {
+  html:has(#hero-title) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--nav-h);
+  }
+  html:has(#hero-title) main > section {
+    scroll-snap-align: start;
+  }
+  html:has(#hero-title) footer {
+    scroll-snap-align: end;
+  }
+}
+
+.surface-white,
+.surface-paper {
+  background: var(--paper);
 }
 .surface-mist {
-  background: var(--mist);
+  background: var(--paper-deep);
 }
 .surface-black {
   background: var(--black);
-  color: #c9c9c9;
+  color: #cfcac0;
 }
 .surface-gold {
   background: var(--gold);
   color: var(--black);
 }
-.surface-cobalt {
-  background: var(--cobalt);
-  color: #dfe4ff;
-}
-.surface-cobalt :is(.display, .h1, .h2, .h3, .h4) {
-  color: var(--white);
-}
-.surface-cobalt .lede {
-  color: #e4e8ff;
-}
-.surface-cobalt :focus-visible {
-  outline-color: var(--gold);
+
+/* The page falls into black: an ivory edge fades into the board. */
+.fall {
+  background: linear-gradient(to bottom, var(--paper) 0, #000 clamp(40px, 6vh, 64px), #000 100%);
 }
 
 .split {
@@ -224,7 +231,8 @@ button {
   row-gap: 48px;
 }
 
-/* A section's title row: heading left, one supporting action right. */
+/* A section's title row: label and heading left, a short note or one
+   supporting action right, as on the brand book's own pages. */
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -237,6 +245,31 @@ button {
   display: grid;
   gap: 14px;
   max-width: 48rem;
+}
+.section-head > .note {
+  max-width: 24rem;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--slate);
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .section-head > .note {
+    text-align: left;
+  }
+}
+.surface-black .section-head > .note,
+.on-dark .section-head > .note {
+  color: #a8a39a;
+}
+
+/* A fine gold rule, as under every page header in the book. */
+.rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--gold-deep);
 }
 
 /* ---------- Type ---------- */
@@ -253,97 +286,111 @@ button {
 }
 .surface-black :is(.display, .h1, .h2, .h3, .h4),
 .on-dark :is(.display, .h1, .h2, .h3, .h4) {
-  color: var(--white);
+  color: var(--paper);
 }
 
-/* Poster headlines: Cormorant, large and tight. */
+/* Headlines: Cormorant 500, sentence case; the italic turn carries the
+   thought. Italic is black on ivory and gold on black. */
 .display,
 .h1,
-.h2 {
+.h2,
+.h3 {
   font-family: var(--serif);
 }
 .display {
-  font-size: clamp(56px, min(8.6vw, 15vh), 164px);
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-size: clamp(56px, min(7.4vw, 13vh), 132px);
+  line-height: 0.96;
+  letter-spacing: -0.012em;
 }
 .h1 {
-  font-size: clamp(46px, 6vw, 96px);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-}
-.h2 {
-  font-size: clamp(38px, 4.6vw, 70px);
+  font-size: clamp(46px, 5.6vw, 92px);
   line-height: 0.98;
   letter-spacing: -0.012em;
 }
-.h1 em,
-.h2 em,
-.display em {
+.h2 {
+  font-size: clamp(38px, 4.2vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+:is(.display, .h1, .h2, .h3) em {
   font-style: italic;
 }
+.surface-black :is(.display, .h1, .h2, .h3) em,
+.on-dark :is(.display, .h1, .h2, .h3) em {
+  color: var(--gold);
+}
 
-.h3,
+.h3 {
+  font-size: clamp(24px, 1.9vw, 30px);
+  line-height: 1.15;
+}
 .h4 {
   font-family: var(--sans);
   font-weight: 600;
-}
-.h3 {
-  font-size: clamp(18px, 1.4vw, 21px);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-.h4 {
   font-size: 17px;
   line-height: 1.35;
 }
 
-/* Small tracked capitals: captions on posters, the name of a step. */
+/* "—— HOW IT WORKS": small tracked capitals after a short gold rule. */
 .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
   font-family: var(--sans);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-text);
 }
+.kicker::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  background: var(--gold-deep);
+}
 .surface-black .kicker,
 .on-dark .kicker {
   color: var(--gold);
 }
+.surface-black .kicker::before,
+.on-dark .kicker::before {
+  background: var(--gold);
+}
+/* A kicker without its rule, for captions inside other furniture. */
+.kicker.bare::before {
+  display: none;
+}
 
-/* Outlined capitals, for words that repeat. */
+/* Outlined capitals, kept for older pages. */
 .outline {
   font-family: var(--sans);
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  /* Filled with the background, stroke painted beneath: hides overlapping
-     contours inside each letter. Set --outline-bg on other surfaces. */
-  color: var(--outline-bg, var(--white));
-  -webkit-text-stroke: 3px var(--black);
+  color: var(--outline-bg, var(--paper));
+  -webkit-text-stroke: 1.5px var(--black);
   paint-order: stroke fill;
 }
 .surface-black .outline,
 .on-dark .outline {
   --outline-bg: var(--black);
-  -webkit-text-stroke-color: var(--white);
+  -webkit-text-stroke-color: var(--paper);
 }
 
 .lede {
   font-family: var(--sans);
-  font-size: clamp(17px, 1.3vw, 19px);
-  line-height: 1.6;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.65;
   color: var(--graphite);
   max-width: 36em;
   margin: 0;
 }
 .surface-black .lede,
 .on-dark .lede {
-  color: #cfcfcf;
+  color: #cfcac0;
 }
 
 .body {
@@ -363,7 +410,7 @@ button {
 }
 .surface-black .small,
 .on-dark .small {
-  color: #a3a3a3;
+  color: #a8a39a;
 }
 
 /* A quiet label, used only where it tells you something. */
@@ -387,9 +434,63 @@ button {
   font-family: var(--serif);
 }
 
+/* A doubt, struck through: the line draws across once it is in view. */
+.strike {
+  position: relative;
+  display: inline;
+  background: linear-gradient(var(--strike, var(--brick)), var(--strike, var(--brick))) no-repeat 0 56% / 100% 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.js .strike {
+  background-size: 0% 2px;
+  transition: background-size 900ms var(--ease-out) 350ms;
+}
+.js .is-in .strike,
+.js .strike.is-in {
+  background-size: 100% 2px;
+}
+
+/* ---------- Windows: shapes filled with the brand's line drawings ---------- */
+
+/* Arch: a semicircle over straight sides. Bar: square start, round end.
+   Pill: a rounded top. Tile: square. The drawing sits on a layer of its
+   own so it can ease in on hover without moving the shape. */
+.window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--tone, var(--deep-dusk));
+}
+.window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--draw);
+  background-position: var(--draw-pos, 50% 50%);
+  background-size: var(--draw-size, cover);
+  background-repeat: var(--draw-repeat, no-repeat);
+  transition: transform 1400ms var(--ease-out);
+}
+a:hover .window::before,
+a:focus-visible .window::before,
+.window.live:hover::before {
+  transform: scale(1.05);
+}
+.window.arch,
+.window.pill {
+  border-radius: 999px 999px 0 0;
+}
+.window.bar {
+  border-radius: 0 999px 999px 0;
+}
+
 /* ---------- Actions ---------- */
 
-/* Buttons: squared, tracked capitals; a fill sweeps in on hover. */
+/* Buttons: squared, tracked capitals; a fill sweeps in on hover. Black on
+   ivory, gold on black. */
 .btn {
   position: relative;
   display: inline-flex;
@@ -398,11 +499,11 @@ button {
   gap: 10px;
   min-height: 52px;
   padding: 0 28px;
-  border-radius: 2px;
-  border: 1.5px solid transparent;
+  border-radius: 0;
+  border: 1px solid transparent;
   font-family: var(--sans);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -411,10 +512,9 @@ button {
   isolation: isolate;
   overflow: hidden;
   transition:
-    color 260ms var(--ease),
-    border-color 260ms var(--ease),
-    transform 200ms var(--ease),
-    box-shadow 260ms var(--ease);
+    color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    transform 200ms var(--ease);
 }
 .btn::before {
   content: "";
@@ -423,7 +523,7 @@ button {
   z-index: -1;
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 420ms var(--ease-out);
+  transition: transform 460ms var(--ease-out);
 }
 .btn:hover::before {
   transform: scaleX(1);
@@ -436,37 +536,33 @@ button {
   transform: translateY(0);
 }
 
+.btn-black {
+  background: var(--black);
+  color: var(--paper);
+}
+.btn-black::before {
+  background: var(--gold);
+}
+.btn-black:hover {
+  color: var(--black);
+}
+
 .btn-gold {
   background: var(--gold);
   color: var(--black);
 }
 .btn-gold::before {
-  background: var(--white);
+  background: var(--paper);
 }
 .surface-white .btn-gold::before,
+.surface-paper .btn-gold::before,
 .surface-mist .btn-gold::before {
   background: var(--black);
 }
 .surface-white .btn-gold:hover,
+.surface-paper .btn-gold:hover,
 .surface-mist .btn-gold:hover {
-  color: var(--white);
-}
-.btn-gold:hover {
-  box-shadow: 0 14px 30px -14px rgba(234, 196, 110, 0.8);
-}
-
-.btn-black {
-  background: var(--black);
-  color: var(--white);
-}
-.btn-black::before {
-  background: var(--white);
-}
-.btn-black:hover {
-  color: var(--black);
-}
-.surface-gold .btn-black::before {
-  background: var(--white);
+  color: var(--paper);
 }
 
 .btn-line {
@@ -478,24 +574,24 @@ button {
   background: var(--black);
 }
 .btn-line:hover {
-  color: var(--white);
+  color: var(--paper);
 }
 .surface-black .btn-line,
 .on-dark .btn-line,
 .btn-line-light {
-  border-color: rgba(255, 255, 255, 0.5);
-  color: var(--white);
+  border-color: rgba(247, 244, 238, 0.5);
+  color: var(--paper);
   background: transparent;
 }
 .surface-black .btn-line::before,
 .on-dark .btn-line::before,
 .btn-line-light::before {
-  background: var(--white);
+  background: var(--paper);
 }
 .surface-black .btn-line:hover,
 .on-dark .btn-line:hover,
 .btn-line-light:hover {
-  border-color: var(--white);
+  border-color: var(--paper);
   color: var(--black);
 }
 .btn[disabled] {
@@ -503,26 +599,27 @@ button {
   cursor: default;
 }
 
+/* "HOW IT WORKS →": tracked capitals over a gold rule that shortens. */
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--black);
-  background: linear-gradient(currentColor, currentColor) left calc(100% - 8px) / 100% 1.5px no-repeat;
-  transition: background-size 320ms var(--ease-out);
+  background: linear-gradient(var(--gold-deep), var(--gold-deep)) left calc(100% - 8px) / 100% 1.5px no-repeat;
+  transition: background-size 360ms var(--ease-out);
 }
 .text-link::after {
   content: "";
   width: 14px;
   height: 14px;
   background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform 260ms var(--ease);
 }
 .text-link:hover {
@@ -533,7 +630,8 @@ button {
 }
 .surface-black .text-link,
 .on-dark .text-link {
-  color: var(--white);
+  color: var(--paper);
+  background-image: linear-gradient(var(--gold), var(--gold));
 }
 
 /* Icon-only round button (slider controls and similar). */
@@ -543,7 +641,7 @@ button {
   width: 48px;
   height: 48px;
   border-radius: 999px;
-  border: 1.5px solid currentColor;
+  border: 1px solid currentColor;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -555,7 +653,7 @@ button {
 }
 .icon-btn:hover {
   background: var(--black);
-  color: var(--white);
+  color: var(--paper);
   border-color: var(--black);
   transform: scale(1.06);
 }
@@ -564,7 +662,7 @@ button {
 }
 .surface-black .icon-btn,
 .on-dark .icon-btn {
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(247, 244, 238, 0.4);
 }
 .surface-black .icon-btn:hover,
 .on-dark .icon-btn:hover {
@@ -576,17 +674,56 @@ button {
 /* ---------- Media ---------- */
 
 .photo,
-.arch {
+.arch-photo {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
-  background: #1a1a1a;
+  background: var(--paper-deep);
 }
 .photo img,
-.arch img {
+.arch-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.surface-black .photo {
+  background: #1a1a1a;
+}
+
+/* A portrait in a fine gold mount with corner brackets, as on the
+   brand book's website page. */
+.mount {
+  position: relative;
+  padding: clamp(14px, 1.6vw, 22px);
+  background: var(--paper-deep);
+}
+.mount::before,
+.mount::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border: 1px solid var(--gold-deep);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top left / 22px 22px no-repeat,
+    linear-gradient(#000 0 0) top right / 22px 22px no-repeat,
+    linear-gradient(#000 0 0) bottom left / 22px 22px no-repeat,
+    linear-gradient(#000 0 0) bottom right / 22px 22px no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top left / 22px 22px no-repeat,
+    linear-gradient(#000 0 0) top right / 22px 22px no-repeat,
+    linear-gradient(#000 0 0) bottom left / 22px 22px no-repeat,
+    linear-gradient(#000 0 0) bottom right / 22px 22px no-repeat;
+}
+.mount::after {
+  inset: clamp(14px, 1.6vw, 22px);
+  inset: calc(clamp(14px, 1.6vw, 22px) - 5px);
+  border-color: rgba(201, 162, 77, 0.55);
+  -webkit-mask: none;
+  mask: none;
+}
+.surface-black .mount {
+  background: var(--night);
 }
 
 /* Photos inside any link ease in a little on hover. */
@@ -606,8 +743,8 @@ a.photo:hover img {
   gap: 6px;
   min-height: 28px;
   padding: 0 12px;
-  border-radius: 2px;
-  background: var(--mist);
+  border-radius: 0;
+  background: var(--paper-deep);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -620,7 +757,7 @@ a.photo:hover img {
 .surface-black .tag,
 .on-dark .tag {
   background: #1f1f1f;
-  color: var(--white);
+  color: var(--paper);
 }
 a.tag:hover {
   background: var(--black);
@@ -651,9 +788,9 @@ a.tag:hover {
   width: 100%;
   min-height: 52px;
   padding: 13px 16px;
-  background: var(--white);
-  border: 1.5px solid #cfcfca;
-  border-radius: 2px;
+  background: #fffdf9;
+  border: 1px solid #c9c1b1;
+  border-radius: 0;
   font-size: 16px;
   color: var(--black);
   transition:
@@ -661,10 +798,10 @@ a.tag:hover {
     box-shadow 150ms var(--ease);
 }
 .control::placeholder {
-  color: #8a8a86;
+  color: #8a857b;
 }
 .control:hover {
-  border-color: #9a9a95;
+  border-color: #948c7c;
 }
 .control:focus {
   outline: none;
@@ -700,6 +837,7 @@ select.control {
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -710,7 +848,7 @@ main h2 {
   font-weight: 500;
 }
 main h3 {
-  font-family: var(--sans);
+  font-family: var(--serif);
 }
 
 /* ---------- Scroll reveal (only when JS is running) ---------- */
@@ -719,7 +857,7 @@ main h3 {
 .js [data-reveal-group] > *,
 .js main .section-head {
   opacity: 0;
-  transform: translateY(32px);
+  transform: translateY(28px);
   transition:
     opacity 900ms var(--ease-out),
     transform 900ms var(--ease-out);
@@ -730,25 +868,10 @@ main h3 {
   transform: none;
 }
 
-/* The italic turn in a section title is underlined by a band of colour
-   that sweeps in once the heading has risen. Each section sets --accent. */
-.section-head .h2 em {
-  background: linear-gradient(var(--accent, var(--gold)), var(--accent, var(--gold))) no-repeat 0 92% / 100% 0.12em;
-  padding-bottom: 0.04em;
-}
-.js .section-head .h2 em {
-  background-size: 0% 0.12em;
-  transition: background-size 1100ms var(--ease-out) 550ms;
-}
-.js .section-head.is-in .h2 em {
-  background-size: 100% 0.12em;
-}
-
 @media (hover: none) {
   .btn:hover,
   .icon-btn:hover {
     transform: none;
-    box-shadow: none;
   }
 }
 
@@ -764,10 +887,10 @@ main h3 {
     gap: 10px;
   }
   .h2 {
-    font-size: clamp(34px, 3.6vw, 54px);
+    font-size: clamp(34px, 3.6vw, 52px);
   }
   .lede {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.55;
   }
 }

@@ -24,80 +24,8 @@ export const CAMPUSES = [
   "Sunderland",
 ];
 
-/** Key points for the homepage slider. Photos are CC0 (StockSnap), except London. */
-export const SLIDES = [
-  {
-    key: "guidance",
-    tab: "Free guidance",
-    title: "Free, one‑to‑one guidance",
-    text: "Talk through your options with a real adviser. Our help costs you nothing: we are paid by the universities and colleges we work with when a student enrols.",
-    image: "/images/photos/listening.jpg",
-    alt: "Two women talking one to one at a round table by a window",
-    href: "/contact",
-    cta: "Book a free consultation",
-  },
-  {
-    key: "no-a-levels",
-    tab: "No A-levels",
-    title: "No A-levels? There’s still a way in.",
-    text: "Foundation years and HNDs are designed for students without the standard entry requirements. We’ll show you which ones fit.",
-    image: "/images/photos/no-a-levels.jpg",
-    alt: "A student reading at a table in a bright study space",
-    href: "/courses?level=foundation-year",
-    cta: "See foundation year courses",
-  },
-  {
-    key: "around-life",
-    tab: "Around your life",
-    title: "Study around work and family",
-    text: "Most of our courses are taught on campus about two days a week, so many students keep working while they study.",
-    image: "/images/photos/study-life.jpg",
-    alt: "A mother taking notes at the kitchen table while her young son draws beside her",
-    href: "/how-it-works",
-    cta: "See how it works",
-  },
-  {
-    key: "cities",
-    tab: "10 cities",
-    title: "Ten cities, plus online",
-    text: "Campuses from London to Newcastle, and master’s degrees you can study online, part-time.",
-    image: "/images/places/london.jpg",
-    alt: "The City of London skyline across the River Thames",
-    href: "/courses",
-    cta: "Find a course near you",
-  },
-  {
-    key: "finance",
-    tab: "Student finance",
-    title: "Help with student finance",
-    text: "We explain tuition fee and maintenance loans in plain English, and help you get your application in on time.",
-    image: "/images/photos/finance.jpg",
-    alt: "Small stacks of coins on a table",
-    href: "/services",
-    cta: "See our services",
-  },
-  {
-    key: "graduate",
-    tab: "Graduate",
-    title: "Finish with a UK qualification",
-    text: "Every course on our list leads to a UK award: an HND, an honours degree or a master’s.",
-    image: "/images/photos/graduate.jpg",
-    alt: "A smiling graduate holding her cap on her head",
-    href: "/courses",
-    cta: "Browse all courses",
-  },
-] as const;
-
 /** Photos that need a credit line. Course photos are CC0 (StockSnap). */
 export const PHOTO_CREDITS = [
-  {
-    what: "City of London skyline",
-    who: "Diliff",
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    source: "https://commons.wikimedia.org/wiki/File:City_of_London_skyline_from_London_City_Hall_-_Oct_2008.jpg",
-    note: "Cropped",
-  },
   {
     what: "Photos of people, places and courses",
     who: "StockSnap contributors",
@@ -151,24 +79,30 @@ export const SERVICES = [
   },
 ] as const;
 
-/** The three steps, in the brand's own words: choose, apply, enrol. */
+/** The four steps, in the brand book's own words: consult, match, apply, enrol. */
 export const STEPS = [
   {
-    word: "Choose",
-    title: "A free conversation",
-    text: "Tell us where you are starting from. We listen, check your eligibility and shortlist courses that fit your life.",
+    word: "Consult",
+    title: "A free, no-pressure call",
+    text: "Tell us where you are starting from. We listen, check your eligibility and answer your questions plainly.",
     time: "About 30 minutes",
   },
   {
+    word: "Match",
+    title: "Courses that fit your life",
+    text: "We shortlist courses that suit your grades, goals and week, and tell you honestly which ones don't.",
+    time: "At your pace",
+  },
+  {
     word: "Apply",
-    title: "Your application, done properly",
+    title: "Statements, forms, finance",
     text: "We help with the form, your personal statement, documents, student finance and interview practice.",
     time: "Usually a few weeks",
   },
   {
     word: "Enrol",
-    title: "Through the door",
-    text: "When the university makes its decision, we help you accept, enrol and prepare for your first day.",
+    title: "With you to day one",
+    text: "When the university makes its decision, we help you accept, enrol and get ready for your first day.",
     time: "Until your first day",
   },
 ];

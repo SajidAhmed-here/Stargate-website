@@ -1,86 +1,146 @@
 .band {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  padding-block: clamp(72px, 12vh, 140px);
-}
-
-.gate {
-  position: absolute;
-  z-index: -1;
-  right: -16vw;
-  top: 50%;
-  height: 150%;
-  width: auto;
-  transform: translateY(-46%);
-  pointer-events: none;
-}
-.arc {
-  fill: none;
-  stroke: var(--black);
-  stroke-opacity: 0.16;
-  stroke-width: 0.9;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.step {
-  fill: var(--black);
-  fill-opacity: 0.1;
-}
-/* The arc draws as the band scrolls into view. */
-:global(.js) .band:has(:global(.is-in)) .arc {
-  animation: draw 2200ms var(--ease-out) both;
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
+  padding-block: clamp(64px, 11vh, 128px) 0;
 }
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: end;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding-bottom: clamp(48px, 8vh, 88px);
+  --bar: clamp(34px, 5.4vh, 54px);
 }
 
-.title {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(48px, 6.4vw, 108px);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.015em;
-  color: var(--black);
-  text-wrap: balance;
+/* Homepage: one full screen, the billboard as large as the screen allows. */
+.full {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav-h) - 1px);
+  padding-block: clamp(32px, 6vh, 72px) 0;
 }
+/* The words and billboard take the screen; the gold rule sits at its foot. */
+.full .inner {
+  flex: 1;
+  padding-bottom: clamp(32px, 6vh, 64px);
+}
+.full .inner {
+  --bar: clamp(38px, calc((100svh - var(--nav-h) - 220px) / 6.2), 92px);
+}
+
+/* ---------- APPLY ---------- */
+
+.apply {
+  display: grid;
+  gap: calc(var(--bar) * 0.16);
+}
+.row {
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+}
+.bar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--w);
+  height: 100%;
+  transition: transform 700ms var(--ease-out);
+}
+.letter {
+  position: relative;
+  z-index: 0;
+  margin-left: calc(var(--bar) * -0.12);
+  font-family: var(--sans);
+  font-size: calc(var(--bar) * 1.22);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--hue);
+  transition: transform 700ms var(--ease-out);
+}
+.row:hover .bar {
+  transform: translateX(12px);
+}
+.row:hover .letter {
+  transform: translateX(16px);
+}
+
+/* ---------- Words ---------- */
 
 .side {
   display: grid;
-  gap: 24px;
+  gap: 14px;
   justify-items: start;
 }
-
-.text {
+.lead {
   margin: 0;
-  max-width: 30em;
-  font-size: 17px;
-  line-height: 1.6;
-  color: #1c1c1c;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #8c877e;
 }
-
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(56px, 6.6vw, 112px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.text {
+  margin: 6px 0 0;
+  max-width: 30em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cfcac0;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 8px;
 }
 
+/* The gold rule draws across once the band is in view. */
+.rule {
+  background: var(--gold);
+  transform-origin: left center;
+}
+:global(.js) .band .rule {
+  transform: scaleX(0);
+  transition: transform 1600ms var(--ease-out) 300ms;
+}
+:global(.js) .band:has(:global(.is-in)) .rule {
+  transform: scaleX(1);
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .full {
+    min-height: 0;
+  }
+}
 @media (max-width: 900px) {
+  .full .inner,
   .inner {
     grid-template-columns: 1fr;
+    --bar: 38px;
   }
-  .gate {
-    height: 110%;
-    right: -30vw;
+  .apply {
+    max-width: 520px;
+  }
+}
+@media (max-width: 480px) {
+  .inner {
+    --bar: 30px;
   }
 }

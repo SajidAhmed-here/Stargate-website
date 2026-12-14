@@ -89,12 +89,6 @@
   font-weight: 600;
   font-family: var(--sans);
 }
-.count {
-  fill: #a8a8a8;
-  font-size: 13px;
-  font-family: var(--sans);
-}
-
 .point {
   cursor: pointer;
 }

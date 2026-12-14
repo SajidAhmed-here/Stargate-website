@@ -1,0 +1,87 @@
+/* Only where there is room beside the content and a mouse to point with. */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1340px) and (min-height: 600px) {
+  .rail {
+    position: fixed;
+    right: 18px;
+    top: calc(50% + var(--nav-h) / 2);
+    z-index: 40;
+    display: block;
+    transform: translateY(-50%);
+    padding: 6px 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+}
+
+.rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: clamp(32px, 4.6vh, 44px);
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tick {
+  display: block;
+  width: 10px;
+  height: 2px;
+  background: var(--slate);
+  transition:
+    width 300ms var(--ease-out),
+    background-color 300ms var(--ease);
+}
+.mark:hover .tick {
+  width: 16px;
+  background: var(--black);
+}
+.mark[aria-current="true"] .tick {
+  width: 20px;
+  background: var(--gold-deep);
+}
+
+/* The name slides out to the left on hover or focus. */
+.label {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  background: var(--black);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition:
+    opacity 200ms var(--ease),
+    transform 300ms var(--ease-out);
+}
+.n {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.mark:hover .label,
+.mark:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}

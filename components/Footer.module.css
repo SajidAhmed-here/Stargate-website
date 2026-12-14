@@ -1,17 +1,9 @@
 .footer {
-  padding-top: clamp(72px, 9vw, 120px);
+  padding-top: clamp(36px, 5vh, 56px);
+  padding-bottom: 40px;
   overflow: hidden;
 }
 
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-bottom: 56px;
-  border-bottom: 1px solid var(--line-dark);
-}
 .logo {
   display: inline-flex;
   transition: opacity 200ms var(--ease);
@@ -19,30 +11,21 @@
 .logo:hover {
   opacity: 0.8;
 }
-.line {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(44px, 5.6vw, 92px);
-  font-weight: 500;
-  line-height: 0.92;
-  color: var(--white);
-}
-.line em {
-  color: var(--gold);
-}
-
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr);
   gap: 40px;
-  padding-block: 56px;
+  padding-bottom: clamp(36px, 5vh, 56px);
+}
+.brand {
+  align-self: start;
 }
 
 .head {
   margin: 0 0 18px;
   font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
@@ -58,18 +41,32 @@
 }
 .list a {
   display: inline-block;
-  color: #cfcfcf;
+  max-width: 100%;
+  color: #cfcac0;
   overflow-wrap: normal;
   transition:
     color 150ms var(--ease),
     transform 200ms var(--ease);
 }
 .list a:hover {
-  color: var(--white);
+  color: var(--gold);
   transform: translateX(4px);
+}
+/* The address is one long word: let it break rather than run past the edge. */
+.list a.email {
+  overflow-wrap: anywhere;
 }
 .muted {
   color: #9a9a9a;
+}
+/* Touch screens: each link gets a full 44px row. */
+@media (max-width: 900px), (pointer: coarse) {
+  .list {
+    gap: 0;
+  }
+  .list a {
+    padding-block: 11px;
+  }
 }
 
 .base {
@@ -86,7 +83,7 @@
   margin: 0;
 }
 .base a {
-  color: #cfcfcf;
+  color: #cfcac0;
   text-decoration: underline;
   text-underline-offset: 4px;
   margin-left: 8px;
@@ -95,32 +92,16 @@
   max-width: 62ch;
 }
 
-/* Full-width wordmark in gold; turns white on hover. */
-.wordmark {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: clamp(32px, 5vw, 64px);
-  margin-bottom: -1.2vw;
-}
-.wordmark text {
-  font-family: var(--sans);
-  font-size: 150px;
-  font-weight: 800;
-  fill: var(--gold);
-  transition: fill 600ms var(--ease);
-}
-.wordmark:hover text {
-  fill: var(--white);
-}
-
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 480px) {
   .grid {
-    grid-template-columns: 1fr;
+    gap: 28px 16px;
   }
 }

@@ -1,257 +1,158 @@
-.goldSteps {
-  --step-bg: var(--gold);
-}
-/* Each numeral is drawn, and fills on hover, in its own poster colour. */
-.goldSteps li:nth-child(1) {
-  --step-ink: var(--cobalt);
-}
-.goldSteps li:nth-child(2) {
-  --step-ink: var(--vermilion);
-}
-.goldSteps li:nth-child(3) {
-  --step-ink: var(--clay);
+/* ---------- The black board: statement and four steps ---------- */
+
+/* The board starts under the ivory fade. */
+.board {
+  padding-top: calc(clamp(40px, 6vh, 64px) + clamp(20px, 4vh, 44px));
 }
 
-.onGold {
-  color: #1c1c1c;
-}
-
-.stepsCta {
-  margin-top: clamp(28px, 5vh, 56px);
-}
-
-/* ---------- Subjects: a typographic index ---------- */
-
-.index {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.statement {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1.5px solid var(--black);
-}
-.index li {
-  border-bottom: 1px solid var(--line);
-}
-.index li:not(:nth-child(3n)) {
-  border-right: 1px solid var(--line);
-}
-
-.subject {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  height: clamp(112px, calc((100svh - var(--nav-h) - 330px) / 3), 180px);
-  padding: clamp(16px, 1.8vw, 26px);
-  isolation: isolate;
-  overflow: hidden;
-}
-/* The tile's colour rises from its foot on hover; the words turn light. */
-.subject::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--tone, var(--black));
-  transform: translateY(101%);
-  transition: transform 520ms var(--ease-out);
-}
-/* A swatch of the tile's colour, always showing, that grows into the fill. */
-.subject::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 4px;
-  background: var(--tone, var(--black));
-  transition: width 520ms var(--ease-out);
-}
-.subject:hover::after,
-.subject:focus-visible::after {
-  width: 100%;
-}
-.subject:hover::before,
-.subject:focus-visible::before {
-  transform: none;
-}
-
-.subjectName {
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.4vw, 38px);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--black);
-  text-wrap: balance;
-  transition:
-    color 300ms var(--ease),
-    transform 520ms var(--ease-out);
-}
-.subject:hover .subjectName,
-.subject:focus-visible .subjectName {
-  color: var(--white);
-  transform: translateX(6px);
-}
-
-.subjectMeta {
-  display: flex;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(28px, 4vw, 64px);
   align-items: center;
-  justify-content: space-between;
 }
-.subjectCount {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--slate);
-  transition: color 300ms var(--ease);
+.statementWords {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
 }
-.subject:hover .subjectCount,
-.subject:focus-visible .subjectCount {
-  color: var(--white);
+.statementTitle {
+  font-size: clamp(42px, min(6vw, 11vh), 104px);
+  line-height: 0.98;
 }
-.subjectGo {
-  color: var(--black);
-  opacity: 0.35;
-  transition:
-    transform 400ms var(--ease-out),
-    color 300ms var(--ease),
-    opacity 300ms var(--ease);
+/* "Lost for words?" set small, then the answer large. */
+.ask {
+  display: block;
+  margin-bottom: 0.12em;
+  font-size: 0.48em;
+  line-height: 1.1;
+  color: #8c877e;
 }
-.subject:hover .subjectGo,
-.subject:focus-visible .subjectGo {
-  color: var(--white);
-  opacity: 1;
-  transform: translateX(4px) rotate(-45deg);
+.statementText {
+  margin: 0;
+  max-width: 32em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cfcac0;
 }
-.subject[data-light]:hover :is(.subjectName, .subjectCount, .subjectGo),
-.subject[data-light]:focus-visible :is(.subjectName, .subjectCount, .subjectGo) {
-  color: var(--black);
+/* The slabs keep their shape: as wide as the column, or as the height
+   left on screen allows. */
+.statementArt {
+  justify-self: end;
+  width: min(100%, calc((100svh - var(--nav-h) - 150px) * 1.13));
 }
 
-/* ---------- Voices ---------- */
+/* ---------- Stories ---------- */
 
 .voices {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: clamp(32px, 6vw, 96px);
   align-items: center;
 }
-
+.voicesMount {
+  background: var(--paper);
+}
 .voicesPhoto {
-  height: clamp(320px, calc(100svh - var(--nav-h) - 140px), 680px);
-  /* A cobalt mount offset behind the picture, as on a pasted poster. */
-  box-shadow: -16px 16px 0 var(--cobalt);
+  height: clamp(300px, calc(100svh - var(--nav-h) - 200px), 560px);
 }
 .voicesPhoto img {
-  object-position: 50% 30%;
+  object-fit: cover;
 }
 
 .voicesCopy {
   display: grid;
-  gap: clamp(18px, 3.4vh, 32px);
+  gap: clamp(16px, 3vh, 28px);
 }
 
 .featured,
 .quote {
   margin: 0;
-  display: grid;
-  gap: 14px;
 }
 .featured blockquote,
 .quote blockquote {
   margin: 0;
 }
-.quoteMark {
-  width: clamp(40px, 4vw, 60px);
-  height: auto;
-  color: var(--vermilion);
-}
 .featured p {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(30px, min(3.2vw, 5.4vh), 50px);
+  font-size: clamp(26px, min(2.6vw, 4.8vh), 42px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.18;
   color: var(--black);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .quote p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.45;
   color: var(--graphite);
 }
 .featured figcaption,
 .quote figcaption {
   display: grid;
-  font-size: 14px;
+  gap: 2px;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--slate);
 }
 .featured figcaption strong,
 .quote figcaption strong {
-  color: var(--black);
   font-weight: 600;
+  color: var(--black);
 }
 
 .others {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  padding-top: clamp(18px, 3vh, 28px);
-  border-top: 1.5px solid var(--black);
+  gap: clamp(20px, 3vw, 40px);
+}
+.others > * {
+  padding-top: 18px;
+  border-top: 1px solid var(--gold-deep);
 }
 
+/* ---------- Small screens ---------- */
+
 @media (max-width: 900px) {
-  .index {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .statement {
+    grid-template-columns: 1fr;
   }
-  .index li:not(:nth-child(3n)) {
-    border-right: 0;
-  }
-  .index li:nth-child(odd) {
-    border-right: 1px solid var(--line);
-  }
-  .subject {
-    height: 130px;
+  .statementArt {
+    max-width: 480px;
+    justify-self: center;
   }
   .voices {
     grid-template-columns: 1fr;
   }
   .voicesPhoto {
-    height: 320px;
+    height: min(50svh, 380px);
   }
 }
 @media (max-width: 560px) {
-  .index {
-    grid-template-columns: 1fr;
-  }
-  .index li:nth-child(odd) {
-    border-right: 0;
-  }
-  .subject {
-    height: auto;
-    min-height: 100px;
-  }
   .others {
     grid-template-columns: 1fr;
   }
+
 }
 
+/* ---------- Short laptop screens ---------- */
+
 @media (min-width: 901px) and (max-height: 800px) {
-  .subject {
-    height: clamp(96px, calc((100svh - var(--nav-h) - 280px) / 3), 180px);
-    gap: 10px;
+  .board {
+    padding-top: calc(clamp(40px, 6vh, 64px) + 12px);
   }
-  .subjectName {
-    font-size: clamp(24px, 2.1vw, 32px);
+  .statementTitle {
+    font-size: clamp(38px, 8vh, 64px);
   }
-  .stepsCta {
-    margin-top: 22px;
+  .statementText {
+    font-size: 15px;
   }
-  .featured p {
-    font-size: clamp(26px, 4.6vh, 44px);
+  .quote p {
+    font-size: 16px;
   }
 }

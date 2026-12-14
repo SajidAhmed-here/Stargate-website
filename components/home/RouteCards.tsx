@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import Window from "@/components/brand/Window";
 import { COURSES, type Level } from "@/lib/courses";
+import type { DrawingKind, DrawingTone } from "@/lib/drawings";
 import styles from "./RouteCards.module.css";
 
 const ROUTES: {
@@ -8,105 +9,88 @@ const ROUTES: {
   route: string;
   detail: string;
   level: Level;
-  image: string;
-  alt: string;
-  tone: string;
+  kind: DrawingKind;
+  tone: DrawingTone;
 }[] = [
   {
-    who: "I’m leaving school or college",
-    route: "A degree with a foundation year",
-    detail: "Four years in total. The first year builds your study skills, so A-levels aren’t required.",
+    who: "Leaving school or college",
+    route: "Foundation year",
+    detail: "A degree whose first year builds your study skills, so A-levels aren’t required.",
     level: "foundation-year",
-    image: "/images/photos/route-leavers.jpg",
-    alt: "Two young women smiling together on a city street",
-    tone: "var(--vermilion)",
+    kind: "facade-tall",
+    tone: "dusk",
   },
   {
-    who: "I’m returning to study as an adult",
-    route: "An HND or a foundation year degree",
+    who: "Returning as an adult",
+    route: "HND",
     detail: "Practical, part-week study. Work and life experience can count, often from age 21.",
     level: "hnd",
-    image: "/images/photos/route-adult.jpg",
-    alt: "A woman reading on a sofa in a bright office",
-    tone: "var(--cobalt)",
+    kind: "grid",
+    tone: "sage",
   },
   {
-    who: "I have an HND or foundation degree",
-    route: "A one-year top-up",
-    detail: "Turn the qualification you already have into a full honours degree.",
+    who: "Holding an HND",
+    route: "Top-up",
+    detail: "One year that turns the qualification you have into a full honours degree.",
     level: "top-up",
-    image: "/images/photos/route-topup.jpg",
-    alt: "A smiling man working at his laptop in an office",
-    tone: "var(--clay)",
+    kind: "contour",
+    tone: "gold",
   },
   {
-    who: "I already have a degree",
-    route: "A master’s, on campus or online",
-    detail: "Specialise or change direction. Some master’s courses are studied online, part-time.",
+    who: "Already holding a degree",
+    route: "Master’s",
+    detail: "Specialise or change direction, on campus or, for some courses, online.",
     level: "masters",
-    image: "/images/photos/route-masters.jpg",
-    alt: "A professional woman in glasses sitting at her desk",
-    tone: "#6b4fa8",
+    kind: "iso",
+    tone: "terracotta",
   },
 ];
 
+const ROMAN = ["I", "II", "III", "IV"];
+
 /*
- * Tall poster cards: the picture fills the card, words sit on its foot.
- * Each card has its own colour, which floods up over the photo on hover.
+ * The brand book's contents page as a chooser: four arched windows, each a
+ * drawing in its own tone, with a dark band across the foot carrying a gold
+ * numeral, the route and how many courses it has. Everything a person needs
+ * to choose is written under the arch, so nothing hides behind a hover.
  */
 export default function RouteCards() {
   return (
-    <section
-      className={`surface-black on-dark screen ${styles.section}`}
-      style={{ "--accent": "var(--vermilion)" } as React.CSSProperties}
-      aria-labelledby="routes-title"
-    >
+    <section className={`surface-paper screen ${styles.section}`} aria-labelledby="routes-title">
       <div className="wrap">
         <div className="section-head">
           <div>
+            <p className="kicker">Choose your route</p>
             <h2 id="routes-title" className="h2">
               Where are you <em>starting from?</em>
             </h2>
-            <p className="lede">Pick the line that sounds like you. We&rsquo;ll show you the usual route from there.</p>
           </div>
-          <Link href="/courses" className="text-link">
-            All {COURSES.length} courses
-          </Link>
+          <p className="note">
+            Four routes into a UK qualification.
+            <br />
+            Pick the one that sounds like you.
+          </p>
         </div>
 
         <ul className={styles.grid} data-reveal-group>
-          {ROUTES.map((r) => {
+          {ROUTES.map((r, i) => {
             const n = COURSES.filter((c) => c.level === r.level).length;
             return (
               <li key={r.level}>
-                <Link
-                  href={`/courses?level=${r.level}`}
-                  className={styles.card}
-                  style={{ "--tone": r.tone } as React.CSSProperties}
-                >
-                  <Image
-                    src={r.image}
-                    alt={r.alt}
-                    fill
-                    className={styles.img}
-                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
-                  />
-                  <span className={styles.flood} aria-hidden />
-                  <span className={styles.body}>
-                    <span className="kicker">{r.who}</span>
-                    <span className={styles.route}>{r.route}</span>
-                    <span className={styles.reveal}>
-                      <span className={styles.revealInner}>
-                      <span className={styles.detail}>{r.detail}</span>
-                      <span className={styles.more}>
-                        See {n} {n === 1 ? "course" : "courses"}
-                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
-                          <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                        </svg>
+                <Link href={`/courses?level=${r.level}`} className={styles.card}>
+                  <Window kind={r.kind} tone={r.tone} shape="arch" className={styles.arch}>
+                    <span className={styles.band}>
+                      <span className={styles.numeral} aria-hidden>
+                        {ROMAN[i]}
                       </span>
+                      <span className={styles.count}>
+                        {n} {n === 1 ? "course" : "courses"}
                       </span>
+                      <span className={styles.route}>{r.route}</span>
                     </span>
-                  </span>
+                  </Window>
+                  <span className={styles.who}>{r.who}</span>
+                  <span className={styles.detail}>{r.detail}</span>
                 </Link>
               </li>
             );

@@ -59,10 +59,10 @@ export default function Nav() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className={`${styles.bar} on-dark ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""}`}>
+    <header className={`${styles.bar} ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""}`}>
       <div className={`wrap ${styles.inner}`}>
         <Link href="/" className={styles.brand} aria-label="Stargate Education Consultants, home">
-          <Logo tone="light" />
+          <Logo layout="stacked" />
         </Link>
 
         <nav aria-label="Main" className={styles.links}>
@@ -79,7 +79,7 @@ export default function Nav() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href={CTA_HREF} className={`btn btn-gold ${styles.cta}`}>
+          <Link href={CTA_HREF} className={`btn btn-black ${styles.cta}`}>
             {CTA_LABEL}
           </Link>
           <button
@@ -102,7 +102,7 @@ export default function Nav() {
       <div
         id="site-menu"
         ref={panelRef}
-        className={`${styles.panel} on-dark`}
+        className={styles.panel}
         hidden={!open}
       >
         <div className={`wrap ${styles.panelInner}`} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
@@ -132,7 +132,7 @@ export default function Nav() {
             </ul>
           </nav>
           <div className={styles.panelFoot}>
-            <Link href={CTA_HREF} className="btn btn-gold">
+            <Link href={CTA_HREF} className="btn btn-black">
               {CTA_LABEL}
             </Link>
             <p className={styles.panelContact}>

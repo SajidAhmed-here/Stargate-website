@@ -4,188 +4,121 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.2vw, 18px);
+  gap: clamp(14px, 1.8vw, 26px);
+  /* Arches keep the contents page's tall, narrow shape. */
+  --arch-h: clamp(300px, calc(100svh - var(--nav-h) - 372px), 460px);
 }
 
 .card {
-  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.arch {
   display: flex;
   align-items: flex-end;
-  height: clamp(340px, calc(100svh - var(--nav-h) - 320px), 600px);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--night);
-  isolation: isolate;
-}
-.img {
-  object-fit: cover;
-  z-index: -2;
-  filter: grayscale(0.35) brightness(0.92);
-  transition:
-    transform 1100ms var(--ease-out),
-    filter 600ms var(--ease);
-}
-/* The foot of each card settles into its own colour, deepened. */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0) 30%,
-    color-mix(in srgb, var(--tone, #000) 55%, rgba(0, 0, 0, 0.7)) 64%,
-    color-mix(in srgb, var(--tone, #000) 70%, #000) 100%
-  );
-  transition: opacity 400ms var(--ease);
-}
-/* On hover the colour rises over the whole photo, printed on top of it. */
-.flood {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--tone, #000);
-  mix-blend-mode: multiply;
-  transform: translateY(101%);
+  width: min(100%, calc(var(--arch-h) * 0.62));
+  height: var(--arch-h);
   transition: transform 700ms var(--ease-out);
 }
-.card:hover .flood,
-.card:focus-visible .flood {
-  transform: none;
-}
-/* A strip of the card's colour marks its top edge. */
-.body::before {
-  content: "";
-  display: block;
-  width: 36px;
-  height: 4px;
-  margin-bottom: 6px;
-  background: var(--tone, var(--gold));
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
-  transition: width 600ms var(--ease-out);
-}
-.card:hover .body::before,
-.card:focus-visible .body::before {
-  width: 72px;
-  background: var(--white);
-}
-/* A gold frame draws in on hover. */
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--white);
-  border-radius: inherit;
-  opacity: 0;
-  transform: scale(1.03);
-  transition:
-    opacity 300ms var(--ease),
-    transform 500ms var(--ease-out);
-}
-.card:hover .img,
-.card:focus-visible .img {
-  transform: scale(1.07);
-  filter: none;
-}
-.card:hover::after,
-.card:focus-visible::after {
-  opacity: 1;
-  transform: none;
+.card:hover .arch,
+.card:focus-visible .arch {
+  transform: translateY(-8px);
 }
 
-.body :global(.kicker) {
-  color: var(--white);
-  opacity: 0.85;
-}
-
-.body {
+/* The dark band across the foot of the window. */
+.band {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
   width: 100%;
-  padding: clamp(18px, 1.8vw, 26px);
+  padding: 12px 16px 14px;
+  background: rgba(20, 20, 20, 0.66);
+  transition: background-color 500ms var(--ease);
 }
-
-.route {
+.card:hover .band,
+.card:focus-visible .band {
+  background: rgba(20, 20, 20, 0.8);
+}
+.numeral {
   font-family: var(--serif);
-  font-size: clamp(26px, 2.2vw, 34px);
+  font-size: clamp(32px, 2.8vw, 42px);
   font-weight: 500;
-  line-height: 1.02;
-  color: var(--white);
-  text-wrap: balance;
+  line-height: 1;
+  color: var(--gold);
 }
-
-/* Detail opens on hover; always shown where there is no hover. */
-.reveal {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 500ms var(--ease-out);
-}
-
-.card:hover .reveal,
-.card:focus-visible .reveal {
-  grid-template-rows: 1fr;
-}
-.revealInner {
-  display: grid;
-  justify-items: start;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.detail {
-  display: block;
-  margin-top: 2px;
+.count {
+  font-family: var(--serif);
   font-size: 14px;
-  line-height: 1.55;
-  color: #d6d6d6;
+  font-style: italic;
+  color: #e2dccf;
+}
+.route {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--paper);
 }
 
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.who {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--black);
 }
-.more svg {
-  transition: transform 220ms var(--ease);
-}
-.card:hover .more svg {
-  transform: translateX(5px);
-}
-
-@media (hover: none) {
-  .reveal {
-    grid-template-rows: 1fr;
-  }
+.detail {
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--graphite);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .card {
-    height: 420px;
-  }
-  .reveal {
-    grid-template-rows: 1fr;
+    row-gap: 40px;
+    --arch-h: 400px;
   }
 }
-@media (max-width: 640px) {
+/* Phones: two arches a row, as on the contents page. */
+@media (max-width: 520px) {
   .grid {
-    grid-template-columns: 1fr;
+    gap: 32px 12px;
+    --arch-h: 250px;
   }
-  .card {
-    height: 380px;
+  .arch {
+    width: 100%;
+  }
+  .band {
+    padding: 10px 12px 12px;
+  }
+  .numeral {
+    font-size: 28px;
+  }
+  .count {
+    font-size: 12px;
+  }
+  .route {
+    font-size: 17px;
+  }
+  .who {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .detail {
+    font-size: 13px;
   }
 }
 
-@media (min-width: 1101px) and (max-height: 800px) {
-  .card {
-    height: clamp(300px, calc(100svh - var(--nav-h) - 230px), 600px);
+@media (min-width: 901px) and (max-height: 800px) {
+  .detail {
+    font-size: 13px;
+    line-height: 1.4;
   }
 }
