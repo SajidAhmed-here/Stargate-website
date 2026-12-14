@@ -1,6 +1,16 @@
 .goldSteps {
   --step-bg: var(--gold);
 }
+/* Each numeral is drawn, and fills on hover, in its own poster colour. */
+.goldSteps li:nth-child(1) {
+  --step-ink: var(--cobalt);
+}
+.goldSteps li:nth-child(2) {
+  --step-ink: var(--vermilion);
+}
+.goldSteps li:nth-child(3) {
+  --step-ink: var(--clay);
+}
 
 .onGold {
   color: #1c1c1c;
@@ -38,15 +48,30 @@
   isolation: isolate;
   overflow: hidden;
 }
-/* Black rises from the foot of the cell on hover; the words turn light. */
+/* The tile's colour rises from its foot on hover; the words turn light. */
 .subject::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--black);
+  background: var(--tone, var(--black));
   transform: translateY(101%);
   transition: transform 520ms var(--ease-out);
+}
+/* A swatch of the tile's colour, always showing, that grows into the fill. */
+.subject::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 4px;
+  background: var(--tone, var(--black));
+  transition: width 520ms var(--ease-out);
+}
+.subject:hover::after,
+.subject:focus-visible::after {
+  width: 100%;
 }
 .subject:hover::before,
 .subject:focus-visible::before {
@@ -85,7 +110,7 @@
 }
 .subject:hover .subjectCount,
 .subject:focus-visible .subjectCount {
-  color: var(--gold);
+  color: var(--white);
 }
 .subjectGo {
   color: var(--black);
@@ -97,9 +122,13 @@
 }
 .subject:hover .subjectGo,
 .subject:focus-visible .subjectGo {
-  color: var(--gold);
+  color: var(--white);
   opacity: 1;
   transform: translateX(4px) rotate(-45deg);
+}
+.subject[data-light]:hover :is(.subjectName, .subjectCount, .subjectGo),
+.subject[data-light]:focus-visible :is(.subjectName, .subjectCount, .subjectGo) {
+  color: var(--black);
 }
 
 /* ---------- Voices ---------- */
@@ -113,6 +142,8 @@
 
 .voicesPhoto {
   height: clamp(320px, calc(100svh - var(--nav-h) - 140px), 680px);
+  /* A cobalt mount offset behind the picture, as on a pasted poster. */
+  box-shadow: -16px 16px 0 var(--cobalt);
 }
 .voicesPhoto img {
   object-position: 50% 30%;
@@ -136,7 +167,7 @@
 .quoteMark {
   width: clamp(40px, 4vw, 60px);
   height: auto;
-  color: var(--gold);
+  color: var(--vermilion);
 }
 .featured p {
   margin: 0;

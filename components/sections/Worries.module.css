@@ -1,5 +1,5 @@
 .section {
-  background: var(--mist);
+  background: var(--cobalt);
 }
 
 .inner {
@@ -32,8 +32,8 @@
 .ghost {
   /* Fill with the background and paint the stroke beneath it: hides the
      variable font's overlapping contours inside each letter. */
-  color: var(--mist);
-  -webkit-text-stroke: 2.4px var(--black);
+  color: var(--cobalt);
+  -webkit-text-stroke: 2.4px var(--white);
   paint-order: stroke fill;
 }
 .ghost:nth-child(1) {
@@ -43,7 +43,7 @@
   opacity: 0.45;
 }
 .solid {
-  color: var(--black);
+  color: var(--white);
 }
 .resolve {
   margin-top: 0.08em;
@@ -52,7 +52,7 @@
   font-style: italic;
   font-weight: 500;
   line-height: 0.9;
-  color: var(--gold-text);
+  color: var(--gold);
 }
 
 /* The echo slides apart as the heading arrives. */
@@ -71,7 +71,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1.5px solid var(--black);
+  border-top: 1.5px solid var(--white);
 }
 
 .row {
@@ -81,7 +81,7 @@
   gap: 8px 32px;
   align-items: baseline;
   padding: clamp(16px, 2.6vh, 28px) 0;
-  border-bottom: 1px solid #cfcfca;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   isolation: isolate;
 }
 /* A white wash rises behind the row under the pointer. */
@@ -90,7 +90,7 @@
   position: absolute;
   inset: 0 -16px;
   z-index: -1;
-  background: var(--white);
+  background: var(--cobalt-deep);
   transform: scaleY(0);
   transform-origin: bottom center;
   transition: transform 400ms var(--ease-out);
@@ -105,7 +105,7 @@
   font-size: clamp(24px, 2.2vw, 34px);
   font-weight: 500;
   line-height: 1.05;
-  color: var(--black);
+  color: var(--white);
   transition: transform 400ms var(--ease-out);
 }
 .row:hover .q {
@@ -116,7 +116,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--graphite);
+  color: #e4e8ff;
 }
 
 @media (max-width: 1000px) {

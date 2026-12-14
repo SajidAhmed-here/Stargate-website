@@ -6,11 +6,16 @@
   overflow: hidden;
   isolation: isolate;
 }
-
-.sky {
+/* A faint dot grid, like a fresh page in a squared notebook. */
+.hero::before {
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1.4px) 0 0 / 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 70% 45%, #000 20%, transparent 75%);
+  animation: fade 1600ms ease 600ms backwards;
 }
 
 .inner {
@@ -27,14 +32,48 @@
   align-content: center;
 }
 
-.kicker {
-  margin-bottom: clamp(14px, 2.6vh, 28px);
+/* ---------- Pill label ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(14px, 2.6vh, 28px);
+  padding: 7px 16px 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
   animation: fade 900ms var(--ease-out) 200ms backwards;
 }
+.live {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4fd18b;
+}
+.live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+
+/* ---------- Headline ---------- */
 
 .title {
   display: grid;
   margin-bottom: clamp(16px, 3vh, 32px);
+  /* A touch smaller than other displays, to leave room for the pill and
+     the fact cards inside one screen. */
+  font-size: clamp(56px, min(8.6vw, 13vh), 164px);
 }
 /* Each line rises from behind its own edge. */
 .line {
@@ -56,17 +95,38 @@
 .line:nth-child(3) > span {
   animation-delay: 510ms;
 }
-.title em {
-  color: var(--gold);
+
+/* The last word shuffles through a few, then settles on "opened.". All the
+   words share one cell; each passes up through it in turn. */
+.rotator {
+  display: inline-grid;
+  overflow: hidden;
+  padding: 0 0.12em 0.1em 0;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+}
+.rotator em {
+  grid-area: 1 / 1;
   font-weight: 400;
   text-transform: lowercase;
   letter-spacing: 0;
+}
+.passing {
+  opacity: 0;
+  transform: translateY(110%);
+  animation: pass 900ms var(--ease-out) both;
+}
+.final {
+  color: var(--gold);
+  animation: rise 800ms var(--ease-out) backwards;
 }
 
 .lede {
   max-width: 34em;
   animation: fade 900ms var(--ease-out) 800ms backwards;
 }
+
+/* ---------- Actions ---------- */
 
 .actions {
   display: flex;
@@ -75,37 +135,71 @@
   margin-top: clamp(18px, 3.4vh, 36px);
   animation: fade 900ms var(--ease-out) 950ms backwards;
 }
+.round {
+  border-radius: 999px;
+  padding-inline: 30px;
+}
+
+/* ---------- Fact cards ---------- */
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 40px;
+  gap: 10px;
   margin: clamp(18px, 3.6vh, 40px) 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--line-dark);
-  animation: fade 900ms var(--ease-out) 1100ms backwards;
 }
-.facts div {
+.facts > div {
   display: flex;
   align-items: baseline;
   gap: 10px;
+  padding: 12px 18px 12px 16px;
+  border-radius: 16px;
+  animation: pop 800ms var(--ease-out) backwards;
+  transition: transform 300ms var(--ease-out);
+}
+.facts > div:nth-child(1) {
+  animation-delay: 1100ms;
+}
+.facts > div:nth-child(2) {
+  animation-delay: 1200ms;
+}
+.facts > div:nth-child(3) {
+  animation-delay: 1300ms;
+}
+.facts > div:hover {
+  transform: translateY(-4px) rotate(-2deg);
+}
+.facts > div:nth-child(2):hover {
+  transform: translateY(-4px) rotate(2deg);
 }
 .facts dd {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(28px, 2.6vw, 38px);
   font-weight: 500;
   line-height: 1;
-  color: var(--white);
 }
 .facts dt {
   font-size: 13px;
-  color: #a3a3a3;
+  font-weight: 600;
+}
+.factRed {
+  background: var(--vermilion);
+  color: var(--white);
+}
+.factBlue {
+  background: var(--cobalt);
+  color: var(--white);
+}
+.factGold {
+  background: var(--gold);
+  color: var(--black);
 }
 
-/* ---------- The gate ---------- */
+/* ---------- The gate: the mark alone ---------- */
 
 .gate {
+  position: relative;
   justify-self: center;
   width: min(100%, calc((100svh - var(--nav-h) - 190px) * 1.59), 780px);
 }
@@ -142,25 +236,131 @@
   fill: var(--gold);
   transform-box: fill-box;
   transform-origin: center;
-  animation:
-    arrive 1000ms var(--ease-out) 1700ms backwards,
-    pulse 5s ease-in-out 3s infinite;
-  filter: drop-shadow(0 0 6px rgba(234, 196, 110, 0.55));
+  animation: arrive 1000ms var(--ease-out) 1700ms backwards;
 }
 
-.orbit {
-  fill: none;
-  stroke: var(--gold);
-  stroke-opacity: 0.45;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 2 6;
-  animation: fade 1600ms ease 1900ms backwards;
+/* ---------- Stickers around the mark ---------- */
+
+.stickers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.body {
-  fill: var(--gold);
-  filter: drop-shadow(0 0 3px rgba(234, 196, 110, 0.9));
-  animation: fade 1600ms ease 2100ms backwards;
+/* Each sticker is pressed on at a slight angle, then floats gently. */
+.sticker {
+  position: absolute;
+  animation:
+    stick 700ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+    float 5s ease-in-out infinite;
+}
+.sticker:hover,
+.sticker:focus-within {
+  animation-play-state: running, paused;
+}
+.tl {
+  left: -6%;
+  top: 1%;
+  --tilt: -7deg;
+}
+.tr {
+  right: -4%;
+  top: 34%;
+  --tilt: 6deg;
+}
+.bl {
+  left: 4%;
+  bottom: 18%;
+  --tilt: 5deg;
+}
+.br {
+  right: 2%;
+  bottom: 4%;
+  --tilt: -5deg;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 300ms var(--ease-out),
+    box-shadow 300ms var(--ease);
+}
+.sticker:nth-child(2) {
+  animation-duration: 700ms, 6.2s;
+}
+.sticker:nth-child(3) {
+  animation-duration: 700ms, 5.6s;
+}
+.sticker:nth-child(4) {
+  animation-duration: 700ms, 6.8s;
+}
+.chip:hover,
+.chip:focus-visible {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.9);
+}
+.vermilion {
+  background: var(--vermilion);
+  color: var(--white);
+}
+.cobalt {
+  background: var(--cobalt);
+  color: var(--white);
+}
+.gold {
+  background: var(--gold);
+  color: var(--black);
+}
+.white {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* A round badge with words turning around its rim, in the top corner. */
+.badge {
+  position: absolute;
+  right: -6%;
+  top: -11%;
+  width: clamp(84px, 8.4vw, 118px);
+  height: auto;
+  overflow: visible;
+  animation: fade 900ms ease 2300ms backwards;
+}
+.badgeDisc {
+  fill: var(--vermilion);
+}
+.badgeSpin {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: spin 18s linear infinite;
+}
+.badge:hover .badgeSpin {
+  animation-play-state: paused;
+}
+.badgeText {
+  fill: var(--white);
+  font-family: var(--sans);
+  font-size: 9.6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badgeArrow {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- Ticker ---------- */
@@ -178,9 +378,52 @@
     transform: translateY(105%);
   }
 }
+@keyframes pass {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  28%,
+  72% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110%);
+  }
+}
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+}
+@keyframes stick {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes ping {
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 @keyframes draw {
@@ -200,29 +443,19 @@
     transform: scale(0.2) rotate(-90deg);
   }
 }
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.12);
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .arc {
     stroke-dashoffset: 0;
   }
-  .star {
+  .star,
+  .sticker,
+  .badgeSpin,
+  .live::after {
     animation: none;
   }
-  .body {
+  /* Skip the shuffle: show the settled word only. */
+  .passing {
     display: none;
   }
 }
@@ -239,29 +472,61 @@
   }
   .gate {
     order: -1;
-    width: min(88%, 420px);
+    width: min(100%, 460px);
+  }
+  .drawing {
+    width: 78%;
+    margin-inline: auto;
+  }
+  /* Stickers line up under the mark instead of floating round it. */
+  .stickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .sticker {
+    position: static;
+  }
+  .badge {
+    right: 0;
+    top: 0;
+    width: 76px;
   }
 }
 
 @media (min-width: 901px) and (max-height: 800px) {
   .inner {
-    padding-block: 18px;
+    padding-block: 16px;
   }
   .title {
-    font-size: clamp(56px, 11.4vh, 164px);
-    margin-bottom: 14px;
+    font-size: clamp(56px, 11vh, 164px);
+    margin-bottom: 12px;
   }
-  .kicker {
+  .pill {
     margin-bottom: 10px;
+    padding-block: 5px;
   }
   .actions {
-    margin-top: 16px;
+    margin-top: 14px;
+  }
+  .btn.round,
+  .round {
+    min-height: 46px;
   }
   .facts {
-    margin-top: 16px;
-    padding-top: 10px;
+    margin-top: 14px;
+  }
+  .facts > div {
+    padding: 8px 14px 8px 12px;
+    border-radius: 12px;
   }
   .facts dd {
-    font-size: 28px;
+    font-size: 26px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 0 16px;
   }
 }

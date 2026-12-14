@@ -2,10 +2,12 @@
 
 /*
  * Stargate: "Night Gate" theme.
- * The gate drawn in light against a night sky. Editorial poster type: huge
+ * The gate drawn in white on black, clean and unadorned. Editorial poster type: huge
  * Cormorant headlines, Montserrat for the interface, outlined capitals for
  * words that repeat. Sections alternate black, white and gold; gold is the
  * starlight, kept for the star, the next action and one band per page.
+ * Poster colours (cobalt, vermilion, clay) give single blocks their own
+ * colour: a section, a card, a tile, a band of type.
  */
 
 @theme {
@@ -35,6 +37,15 @@
   --line-dark: rgba(255, 255, 255, 0.16);
   --brick: #b3401f;
   --ivory: #ffffff; /* legacy name used by older pages */
+
+  /* Poster colours. Gold stays the lead; these give each block its own
+     colour, as on a run of printed posters. Each passes 4.5:1 with white. */
+  --cobalt: #2b3fb4;
+  --cobalt-deep: #1d2c86;
+  --vermilion: #d93d1f;
+  --clay: #8a3b22;
+  --sky: #8fa2ff; /* cobalt lifted for use on black */
+  --vermilion-light: #ff6b4a; /* vermilion lifted for use on black */
 
   --serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --sans: var(--font-montserrat), Arial, Helvetica, sans-serif;
@@ -191,6 +202,19 @@ button {
 .surface-gold {
   background: var(--gold);
   color: var(--black);
+}
+.surface-cobalt {
+  background: var(--cobalt);
+  color: #dfe4ff;
+}
+.surface-cobalt :is(.display, .h1, .h2, .h3, .h4) {
+  color: var(--white);
+}
+.surface-cobalt .lede {
+  color: #e4e8ff;
+}
+.surface-cobalt :focus-visible {
+  outline-color: var(--gold);
 }
 
 .split {
@@ -704,6 +728,20 @@ main h3 {
 .js .is-in.is-in {
   opacity: 1;
   transform: none;
+}
+
+/* The italic turn in a section title is underlined by a band of colour
+   that sweeps in once the heading has risen. Each section sets --accent. */
+.section-head .h2 em {
+  background: linear-gradient(var(--accent, var(--gold)), var(--accent, var(--gold))) no-repeat 0 92% / 100% 0.12em;
+  padding-bottom: 0.04em;
+}
+.js .section-head .h2 em {
+  background-size: 0% 0.12em;
+  transition: background-size 1100ms var(--ease-out) 550ms;
+}
+.js .section-head.is-in .h2 em {
+  background-size: 100% 0.12em;
 }
 
 @media (hover: none) {

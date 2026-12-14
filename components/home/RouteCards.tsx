@@ -10,6 +10,7 @@ const ROUTES: {
   level: Level;
   image: string;
   alt: string;
+  tone: string;
 }[] = [
   {
     who: "I’m leaving school or college",
@@ -18,6 +19,7 @@ const ROUTES: {
     level: "foundation-year",
     image: "/images/photos/route-leavers.jpg",
     alt: "Two young women smiling together on a city street",
+    tone: "var(--vermilion)",
   },
   {
     who: "I’m returning to study as an adult",
@@ -26,6 +28,7 @@ const ROUTES: {
     level: "hnd",
     image: "/images/photos/route-adult.jpg",
     alt: "A woman reading on a sofa in a bright office",
+    tone: "var(--cobalt)",
   },
   {
     who: "I have an HND or foundation degree",
@@ -34,6 +37,7 @@ const ROUTES: {
     level: "top-up",
     image: "/images/photos/route-topup.jpg",
     alt: "A smiling man working at his laptop in an office",
+    tone: "var(--clay)",
   },
   {
     who: "I already have a degree",
@@ -42,13 +46,21 @@ const ROUTES: {
     level: "masters",
     image: "/images/photos/route-masters.jpg",
     alt: "A professional woman in glasses sitting at her desk",
+    tone: "#6b4fa8",
   },
 ];
 
-/* Tall poster cards: the picture fills the card, words sit on its foot. */
+/*
+ * Tall poster cards: the picture fills the card, words sit on its foot.
+ * Each card has its own colour, which floods up over the photo on hover.
+ */
 export default function RouteCards() {
   return (
-    <section className={`surface-black on-dark screen ${styles.section}`} aria-labelledby="routes-title">
+    <section
+      className={`surface-black on-dark screen ${styles.section}`}
+      style={{ "--accent": "var(--vermilion)" } as React.CSSProperties}
+      aria-labelledby="routes-title"
+    >
       <div className="wrap">
         <div className="section-head">
           <div>
@@ -67,7 +79,11 @@ export default function RouteCards() {
             const n = COURSES.filter((c) => c.level === r.level).length;
             return (
               <li key={r.level}>
-                <Link href={`/courses?level=${r.level}`} className={styles.card}>
+                <Link
+                  href={`/courses?level=${r.level}`}
+                  className={styles.card}
+                  style={{ "--tone": r.tone } as React.CSSProperties}
+                >
                   <Image
                     src={r.image}
                     alt={r.alt}
@@ -75,6 +91,7 @@ export default function RouteCards() {
                     className={styles.img}
                     sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
                   />
+                  <span className={styles.flood} aria-hidden />
                   <span className={styles.body}>
                     <span className="kicker">{r.who}</span>
                     <span className={styles.route}>{r.route}</span>

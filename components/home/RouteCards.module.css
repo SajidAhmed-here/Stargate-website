@@ -25,20 +25,56 @@
     transform 1100ms var(--ease-out),
     filter 600ms var(--ease);
 }
+/* The foot of each card settles into its own colour, deepened. */
 .card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.6) 62%, rgba(0, 0, 0, 0.92) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 30%,
+    color-mix(in srgb, var(--tone, #000) 55%, rgba(0, 0, 0, 0.7)) 64%,
+    color-mix(in srgb, var(--tone, #000) 70%, #000) 100%
+  );
   transition: opacity 400ms var(--ease);
+}
+/* On hover the colour rises over the whole photo, printed on top of it. */
+.flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone, #000);
+  mix-blend-mode: multiply;
+  transform: translateY(101%);
+  transition: transform 700ms var(--ease-out);
+}
+.card:hover .flood,
+.card:focus-visible .flood {
+  transform: none;
+}
+/* A strip of the card's colour marks its top edge. */
+.body::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin-bottom: 6px;
+  background: var(--tone, var(--gold));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: width 600ms var(--ease-out);
+}
+.card:hover .body::before,
+.card:focus-visible .body::before {
+  width: 72px;
+  background: var(--white);
 }
 /* A gold frame draws in on hover. */
 .card::after {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--white);
   border-radius: inherit;
   opacity: 0;
   transform: scale(1.03);
@@ -55,6 +91,11 @@
 .card:focus-visible::after {
   opacity: 1;
   transform: none;
+}
+
+.body :global(.kicker) {
+  color: var(--white);
+  opacity: 0.85;
 }
 
 .body {
@@ -108,7 +149,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--white);
 }
 .more svg {
   transition: transform 220ms var(--ease);

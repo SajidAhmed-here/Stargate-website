@@ -52,6 +52,17 @@
   flex: none;
 }
 
+/* The separating stars take turns in the poster colours. */
+.item:nth-child(4n + 2) .star {
+  fill: var(--vermilion);
+}
+.item:nth-child(4n + 3) .star {
+  fill: var(--sky);
+}
+.item:nth-child(4n + 4) .star {
+  fill: var(--white);
+}
+
 @keyframes slide {
   to {
     transform: translateX(-50%);

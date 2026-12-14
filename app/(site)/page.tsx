@@ -4,6 +4,7 @@ import GateHero from "@/components/home/GateHero";
 import KeySlider from "@/components/home/KeySlider";
 import RouteCards from "@/components/home/RouteCards";
 import CampusMap from "@/components/home/CampusMap";
+import Ribbons from "@/components/home/Ribbons";
 import Steps from "@/components/sections/Steps";
 import Worries from "@/components/sections/Worries";
 import CtaBand from "@/components/CtaBand";
@@ -11,6 +12,22 @@ import { AREAS, AREA_ORDER, COURSES, coursesInArea } from "@/lib/courses";
 import { TESTIMONIALS } from "@/lib/site";
 import { CTA_HREF, CTA_LABEL } from "@/lib/theme";
 import styles from "./home.module.css";
+
+/* Subject tiles each fill with their own poster colour on hover. Gold
+   takes dark words; the others take white. */
+const SUBJECT_TONES = [
+  "var(--cobalt)",
+  "var(--vermilion)",
+  "var(--clay)",
+  "var(--black)",
+  "var(--gold)",
+  "#6b4fa8",
+  "var(--vermilion)",
+  "var(--cobalt)",
+  "var(--clay)",
+];
+
+const accent = (c: string) => ({ "--accent": c }) as React.CSSProperties;
 
 export default function HomePage() {
   const [featured, ...others] = TESTIMONIALS;
@@ -23,7 +40,11 @@ export default function HomePage() {
 
       <RouteCards />
 
-      <section className={`surface-gold screen ${styles.goldSteps}`} aria-labelledby="steps-title">
+      <section
+        className={`surface-gold screen ${styles.goldSteps}`}
+        style={accent("var(--cobalt)")}
+        aria-labelledby="steps-title"
+      >
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -48,7 +69,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="screen" aria-labelledby="subjects-title">
+      <section className="screen" style={accent("var(--vermilion)")} aria-labelledby="subjects-title">
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -63,11 +84,17 @@ export default function HomePage() {
           </div>
 
           <ul className={styles.index} data-reveal-group>
-            {AREA_ORDER.map((a) => {
+            {AREA_ORDER.map((a, i) => {
               const n = coursesInArea(a).length;
+              const tone = SUBJECT_TONES[i % SUBJECT_TONES.length];
               return (
                 <li key={a}>
-                  <Link href={`/courses?area=${a}`} className={styles.subject}>
+                  <Link
+                    href={`/courses?area=${a}`}
+                    className={styles.subject}
+                    data-light={tone === "var(--gold)" || undefined}
+                    style={{ "--tone": tone } as React.CSSProperties}
+                  >
                     <span className={styles.subjectName}>{AREAS[a].name}</span>
                     <span className={styles.subjectMeta}>
                       <span className={styles.subjectCount}>
@@ -84,6 +111,8 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      <Ribbons />
 
       <Worries />
 

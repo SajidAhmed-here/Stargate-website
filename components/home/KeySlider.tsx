@@ -8,6 +8,14 @@ import styles from "./KeySlider.module.css";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
+/* Each slide brings its own poster colour: [block, text-safe on white]. */
+const ACCENTS: [string, string][] = [
+  ["var(--cobalt)", "var(--cobalt)"],
+  ["var(--vermilion)", "var(--vermilion)"],
+  ["var(--gold)", "var(--gold-text)"],
+  ["var(--clay)", "var(--clay)"],
+];
+
 function subscribe(cb: () => void) {
   const mq = window.matchMedia(QUERY);
   mq.addEventListener("change", cb);
@@ -61,6 +69,12 @@ export default function KeySlider() {
   return (
     <section
       className={`surface-white screen ${styles.section}`}
+      style={
+        {
+          "--accent": ACCENTS[index % ACCENTS.length][0],
+          "--accent-ink": ACCENTS[index % ACCENTS.length][1],
+        } as React.CSSProperties
+      }
       aria-roledescription="carousel"
       aria-labelledby={`${id}-title`}
       onFocus={(e) => {

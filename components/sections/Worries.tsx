@@ -9,7 +9,7 @@ import styles from "./Worries.module.css";
  */
 export default function Worries() {
   return (
-    <section className={`screen ${styles.section}`} aria-labelledby="worries-title">
+    <section className={`surface-cobalt on-dark screen ${styles.section}`} aria-labelledby="worries-title">
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.intro}>
           <h2 id="worries-title" className={styles.title} data-reveal>
@@ -25,7 +25,7 @@ export default function Worries() {
           <p className="lede">
             Most people we speak to have at least one of these. If yours isn&rsquo;t here, ask us.
           </p>
-          <Link href={CTA_HREF} className="btn btn-black">
+          <Link href={CTA_HREF} className="btn btn-gold">
             Talk it through
           </Link>
         </div>

@@ -1,5 +1,7 @@
 .section {
   overflow: hidden;
+  --accent: var(--cobalt);
+  --accent-ink: var(--cobalt);
 }
 
 .inner {
@@ -90,8 +92,9 @@
   /* Fill with the background and paint the stroke beneath it: hides the
      variable font's overlapping contours inside each letter. */
   color: var(--white);
-  -webkit-text-stroke: 3px var(--black);
+  -webkit-text-stroke: 3px var(--accent);
   paint-order: stroke fill;
+  transition: -webkit-text-stroke-color 600ms var(--ease);
 }
 .of {
   padding-bottom: 6px;
@@ -126,6 +129,9 @@
   height: clamp(280px, calc(100svh - var(--nav-h) - 300px), 600px);
   border-radius: var(--radius);
   opacity: 0;
+  /* A poster mount in the slide's colour, offset behind the picture. */
+  box-shadow: 14px 14px 0 var(--accent);
+  transition: box-shadow 900ms var(--ease);
 }
 /* The frame itself stays see-through so the leaving picture shows behind
    the curtain; the dark placeholder travels with the curtain instead. */
@@ -154,6 +160,11 @@
    heading towards, and its photo eases from a slight zoom. */
 .active .curtain {
   animation: curtain-next var(--glide) both;
+  /* A band of the slide's colour leads the arriving picture in. */
+  box-shadow: -28px 0 0 var(--accent);
+}
+[data-dir="prev"] .active .curtain {
+  box-shadow: 28px 0 0 var(--accent);
 }
 .active .pan {
   animation: pan-next var(--glide) both;
@@ -250,7 +261,7 @@
 }
 .tab:hover .tabNum,
 .tab[aria-selected="true"] .tabNum {
-  color: var(--gold-text);
+  color: var(--accent-ink);
 }
 
 .bar {
@@ -266,7 +277,7 @@
 .fillFull {
   position: absolute;
   inset: 0;
-  background: var(--black);
+  background: var(--accent);
   transform-origin: left center;
 }
 .fillRun {

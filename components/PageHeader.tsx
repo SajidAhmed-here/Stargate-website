@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Starfield from "@/components/home/Starfield";
 import styles from "./PageHeader.module.css";
 
 /*
@@ -39,7 +38,6 @@ export default function PageHeader({
 
   return (
     <header className={`surface-black on-dark ${styles.header} ${visual ? styles.withMedia : ""}`}>
-      <Starfield className={styles.sky} />
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.copy}>
           {crumbs && (
